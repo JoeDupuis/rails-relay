@@ -38,6 +38,8 @@ export default class extends Controller {
   }
 
   clearInput(event) {
+    this.uploadPending = false
+
     if (this.hasFileInputTarget && this.fileInputTarget.files.length > 0) {
       this.fileInputTarget.value = ""
       if (this.hasMessageListOutlet) {
@@ -72,6 +74,25 @@ export default class extends Controller {
 
   submit() {
     this.element.requestSubmit()
+  }
+
+  chooseFile() {
+    this.uploadPending = true
+  }
+
+  cancelFileChoice() {
+    this.uploadPending = false
+  }
+
+  uploadChosenFile() {
+    this.uploadPending = this.fileInputTarget.files.length > 0
+    if (this.uploadPending) this.submit()
+  }
+
+  holdRefreshDuringUpload(event) {
+    if (this.uploadPending && event.detail.url === window.location.href) {
+      event.preventDefault()
+    }
   }
 
   paste(event) {
@@ -121,6 +142,7 @@ export default class extends Controller {
     const transfer = new DataTransfer()
     transfer.items.add(file)
     this.fileInputTarget.files = transfer.files
+    this.uploadPending = true
     this.submit()
   }
 

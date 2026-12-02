@@ -123,7 +123,53 @@ class FileUploadTest < ApplicationSystemTestCase
     end
   end
 
+  test "slow upload is not cancelled when the app comes back to the foreground" do
+    channel = create_connected_channel
+    sign_in_as(@user)
+    visit channel_path(channel)
+    assert_selector ".message-input"
+    video = Rails.root.join("tmp", "large-#{@test_id}.mp4")
+    File.binwrite(video, file_fixture("test.mp4").binread + Random.bytes(400_000))
+    page.driver.browser.network.emulate_network_conditions(upload_throughput: 100_000)
+
+    find("input[name='message[file]']", visible: false).attach_file(video)
+    assert_selector ".message-input[aria-busy]"
+    make_page_visible
+
+    within ".message-item", wait: 15 do
+      assert_selector ".message-attachment.-video video[src*='active_storage']"
+    end
+  ensure
+    page.driver.browser.network.emulate_network_conditions(upload_throughput: -1)
+    File.delete(video) if video && File.exist?(video)
+  end
+
+  test "page still refreshes when the file picker is cancelled" do
+    channel = create_connected_channel
+    sign_in_as(@user)
+    visit channel_path(channel)
+    assert_selector ".message-input"
+    execute_script(<<~JS)
+      const input = document.querySelector("input[name='message[file]']")
+      input.addEventListener("click", (event) => event.preventDefault(), { once: true })
+      input.click()
+      input.dispatchEvent(new Event("cancel"))
+    JS
+
+    channel.update!(topic: "Refreshed while away")
+    make_page_visible
+
+    assert_text "Refreshed while away"
+  end
+
   private
+
+  def make_page_visible
+    execute_script(<<~JS)
+      Object.defineProperty(document, "visibilityState", { value: "visible", configurable: true })
+      document.dispatchEvent(new Event("visibilitychange"))
+    JS
+  end
 
   def dispatch_file_event(type, fixture, content_type)
     assert_selector ".message-input"

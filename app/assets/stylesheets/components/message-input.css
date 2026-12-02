@@ -36,6 +36,11 @@
     background: var(--color-bg-hover);
   }
 
+  &[aria-busy] > .upload {
+    pointer-events: none;
+    animation: upload-pulse 1s ease-in-out infinite alternate;
+  }
+
   & > .submit {
     padding: 8px 16px;
     background: var(--color-primary);
@@ -75,4 +80,9 @@
   font-weight: 600;
   pointer-events: none;
   z-index: 10;
+}
+
+@keyframes upload-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.3; }
 }
