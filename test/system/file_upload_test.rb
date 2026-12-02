@@ -130,7 +130,7 @@ class FileUploadTest < ApplicationSystemTestCase
     assert_selector ".message-input"
     video = Rails.root.join("tmp", "large-#{@test_id}.mp4")
     File.binwrite(video, file_fixture("test.mp4").binread + Random.bytes(400_000))
-    page.driver.browser.network.emulate_network_conditions(upload_throughput: 100_000)
+    page.driver.browser.network.throttle(upload: 100_000)
 
     find("input[name='message[file]']", visible: false).attach_file(video)
     assert_selector ".message-input[aria-busy]"
@@ -140,7 +140,7 @@ class FileUploadTest < ApplicationSystemTestCase
       assert_selector ".message-attachment.-video video[src*='active_storage']"
     end
   ensure
-    page.driver.browser.network.emulate_network_conditions(upload_throughput: -1)
+    page.driver.browser.network.throttle
     File.delete(video) if video && File.exist?(video)
   end
 

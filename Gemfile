@@ -67,5 +67,6 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "cuprite"
   gem "launchy"
+  gem "minitest-mock"
   gem "webmock"
 end
