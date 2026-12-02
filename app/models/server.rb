@@ -34,6 +34,21 @@ class Server < ApplicationRecord
     }
   end
 
+  def connect!
+    update!(auto_connect: true)
+    start_connection
+  end
+
+  def disconnect!
+    update!(auto_connect: false)
+    InternalApiClient.stop_connection(server_id: id)
+    mark_disconnected!
+  end
+
+  def start_connection
+    InternalApiClient.start_connection(server_id: id, user_id: user_id, config: connection_config)
+  end
+
   def mark_disconnected!
     transaction do
       update!(connected_at: nil)

@@ -111,4 +111,62 @@ class ConnectionHealthCheckJobTest < ActiveSupport::TestCase
 
     assert_not @server.reload.connected?
   end
+
+  test "restarts connections the user left connected when the IRC service lost them" do
+    @server.update!(auto_connect: true)
+    start = WebMock.stub_request(:post, %r{/internal/irc/connections})
+      .with(body: hash_including("server_id" => @server.id, "user_id" => @user.id))
+      .to_return(status: 202)
+
+    ConnectionHealthCheckJob.perform_now
+
+    assert_requested start, times: 1
+    assert_not @server.reload.connected?
+  end
+
+  test "does not restart servers the user disconnected" do
+    @server.update!(auto_connect: false)
+    start = WebMock.stub_request(:post, %r{/internal/irc/connections})
+
+    ConnectionHealthCheckJob.perform_now
+
+    assert_not_requested start
+  end
+
+  test "does not restart connections the IRC service still has" do
+    @server.update!(auto_connect: true)
+    WebMock.stub_request(:get, %r{/internal/irc/status})
+      .to_return(status: 200, body: { status: "ok", connections: [ @server.id ], connected: [] }.to_json, headers: { "Content-Type" => "application/json" })
+    start = WebMock.stub_request(:post, %r{/internal/irc/connections})
+
+    ConnectionHealthCheckJob.perform_now
+
+    assert_not_requested start
+  end
+
+  test "waits for the IRC service to come back before restarting connections" do
+    @server.update!(auto_connect: true)
+    WebMock.stub_request(:get, %r{/internal/irc/status}).to_raise(Errno::ECONNREFUSED)
+    start = WebMock.stub_request(:post, %r{/internal/irc/connections})
+
+    ConnectionHealthCheckJob.perform_now
+
+    assert_not_requested start
+    assert_not @server.reload.connected?
+  end
+
+  test "keeps restarting other servers when one restart fails" do
+    @server.update!(auto_connect: true)
+    other = @user.servers.create!(address: "irc.other.example.com", nickname: "othernick", auto_connect: true)
+    WebMock.stub_request(:post, %r{/internal/irc/connections})
+      .with(body: hash_including("server_id" => @server.id))
+      .to_raise(Errno::ECONNRESET)
+    other_start = WebMock.stub_request(:post, %r{/internal/irc/connections})
+      .with(body: hash_including("server_id" => other.id))
+      .to_return(status: 202)
+
+    ConnectionHealthCheckJob.perform_now
+
+    assert_requested other_start, times: 1
+  end
 end

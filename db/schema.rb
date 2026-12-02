@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_16_044947) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_220000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -112,6 +112,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_16_044947) do
     t.datetime "updated_at", null: false
     t.integer "user_id", null: false
     t.string "username"
+    t.boolean "auto_connect", default: false, null: false
     t.index ["user_id", "address", "port"], name: "index_servers_on_user_id_and_address_and_port", unique: true
     t.index ["user_id"], name: "index_servers_on_user_id"
   end

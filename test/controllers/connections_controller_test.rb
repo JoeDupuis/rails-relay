@@ -37,6 +37,23 @@ class ConnectionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Connecting...", flash[:notice]
   end
 
+  test "POST /servers/:id/connection remembers to keep the server connected" do
+    stub_request(:post, "http://localhost:3000/internal/irc/connections").to_return(status: 202)
+
+    post server_connection_path(@server)
+
+    assert @server.reload.auto_connect?
+  end
+
+  test "DELETE /servers/:id/connection stops keeping the server connected" do
+    @server.update!(auto_connect: true, connected_at: Time.current)
+    stub_request(:delete, "http://localhost:3000/internal/irc/connections/#{@server.id}").to_return(status: 200)
+
+    delete server_connection_path(@server)
+
+    assert_not @server.reload.auto_connect?
+  end
+
   test "POST /servers/:id/connection handles service unavailable" do
     stub_request(:post, "http://localhost:3000/internal/irc/connections")
       .to_raise(Errno::ECONNREFUSED)
