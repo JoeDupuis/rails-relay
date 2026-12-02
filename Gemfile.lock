@@ -6,13 +6,6 @@ GIT
       actionpack (>= 7.1.0)
       railties (>= 7.1.0)
 
-GIT
-  remote: https://github.com/joedupuis/yaic.git
-  revision: 7e18c1cef2648a13c2c45549b9cec56319c22fac
-  branch: main
-  specs:
-    yaic (0.2.0)
-
 GEM
   remote: https://rubygems.org/
   specs:
@@ -421,6 +414,7 @@ GEM
     websocket-extensions (0.3.0)
     xpath (3.2.0)
       nokogiri (~> 1.8)
+    yaic (0.3.0)
     zeitwerk (2.8.3)
 
 PLATFORMS
@@ -462,7 +456,7 @@ DEPENDENCIES
   tzinfo-data
   web-console
   webmock
-  yaic!
+  yaic (~> 0.3)
 
 BUNDLED WITH
    2.7.2
