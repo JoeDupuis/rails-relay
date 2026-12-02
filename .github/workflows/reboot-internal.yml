@@ -51,3 +51,21 @@ jobs:
           else
             bin/kamal accessory reboot internal
           fi
+
+      - name: Check IRC servers reconnected
+        if: inputs.target == 'internal'
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          OP_ACCOUNT: ${{ secrets.OP_ACCOUNT }}
+          OP_SECRETS: ${{ secrets.OP_SECRETS }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            sleep 30
+            missing=$(bin/kamal app exec --reuse -q 'bin/rails runner "print Server.where(auto_connect: true, connected_at: nil).count"' | tail -n 1 | tr -dc '0-9')
+            echo "Attempt $attempt: ${missing:-unknown} auto-connect server(s) still offline"
+            if [ "$missing" = "0" ]; then
+              exit 0
+            fi
+          done
+          echo "::error::IRC servers did not reconnect within 3 minutes"
+          exit 1
