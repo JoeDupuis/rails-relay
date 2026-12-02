@@ -61,8 +61,9 @@ jobs:
         run: |
           for attempt in 1 2 3 4 5 6; do
             sleep 30
-            missing=$(bin/kamal app exec --reuse 'bin/rails runner "puts %(OFFLINE=#{Server.where(auto_connect: true, connected_at: nil).count})"' 2>&1 | grep -o 'OFFLINE=[0-9]\+' | tail -n 1 | cut -d= -f2)
-            echo "Attempt $attempt: ${missing:-unknown} auto-connect server(s) still offline"
+            result=$(bin/kamal app exec --reuse 'bin/rails runner "puts %(AUTO=#{Server.where(auto_connect: true).count} OFFLINE=#{Server.where(auto_connect: true, connected_at: nil).count})"' 2>&1 | grep -o 'AUTO=[0-9]\+ OFFLINE=[0-9]\+' | tail -n 1)
+            missing=$(echo "$result" | grep -o 'OFFLINE=[0-9]\+' | cut -d= -f2)
+            echo "Attempt $attempt: ${result:-no result}"
             if [ "$missing" = "0" ]; then
               exit 0
             fi
