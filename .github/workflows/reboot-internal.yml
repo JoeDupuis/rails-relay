@@ -1,7 +1,15 @@
-name: Reboot internal IRC accessory
+name: Reboot IRC accessory or proxy
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: What to reboot
+        type: choice
+        default: internal
+        options:
+          - internal
+          - proxy
 
 concurrency:
   group: production-deploy
@@ -32,9 +40,14 @@ jobs:
       - name: Install 1Password CLI
         uses: 1password/install-cli-action@v1
 
-      - name: Reboot internal accessory
+      - name: Reboot ${{ inputs.target }}
         env:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
           OP_ACCOUNT: ${{ secrets.OP_ACCOUNT }}
           OP_SECRETS: ${{ secrets.OP_SECRETS }}
-        run: bin/kamal accessory reboot internal
+        run: |
+          if [ "${{ inputs.target }}" = "proxy" ]; then
+            bin/kamal proxy reboot -y
+          else
+            bin/kamal accessory reboot internal
+          fi
