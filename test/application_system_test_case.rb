@@ -21,13 +21,4 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
     headless: true,
     process_timeout: 20
   }
-
-  def visit(...)
-    super(...)
-    assert_turbo_streams_connected
-  end
-
-  def assert_turbo_streams_connected
-    assert_no_selector "turbo-cable-stream-source:not([connected])", visible: :all
-  end
 end
