@@ -5,6 +5,7 @@ require_relative "../config/environment"
 require "rails/test_help"
 require_relative "test_helpers/session_test_helper"
 require_relative "test_helpers/irc_command_stub_helper"
+require_relative "test_helpers/ordered_cable_delivery"
 require "minitest/mock"
 require "turbo/broadcastable/test_helper"
 
