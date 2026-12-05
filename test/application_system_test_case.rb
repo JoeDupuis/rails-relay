@@ -11,6 +11,7 @@ end
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   Capybara.test_id = "data-qa"
+  Capybara.disable_animation = true
   Capybara.add_selector(:test_id) do
     xpath do |locator|
       XPath.descendant[XPath.attr(Capybara.test_id) == locator]
