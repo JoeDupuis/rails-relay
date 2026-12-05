@@ -48,6 +48,16 @@ jobs:
       - name: Install 1Password CLI
         uses: 1password/install-cli-action@v1
 
+      - name: Keep the IRC accessory image out of Kamal's prune
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          OP_ACCOUNT: ${{ secrets.OP_ACCOUNT }}
+          OP_SECRETS: ${{ secrets.OP_SECRETS }}
+        run: >-
+          bin/kamal server exec
+          "docker inspect --format '{{.Image}}' rails-relay-internal 2>/dev/null
+          | xargs -r -I IMAGE docker tag IMAGE joedupuis/rails-relay:latest-internal"
+
       - name: Deploy with Kamal
         env:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
