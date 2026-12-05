@@ -25,8 +25,6 @@ class FlashDismissTest < ApplicationSystemTestCase
 
     assert_selector ".notice", text: "Connecting..."
     assert_selector ".indicator.-disconnected"
-    connect_turbo_cable_stream_sources
-    clear_enqueued_jobs
 
     server.update!(connected_at: Time.current)
     perform_enqueued_jobs
