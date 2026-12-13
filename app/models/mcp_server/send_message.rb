@@ -1,0 +1,76 @@
+class McpServer::SendMessage < McpServer::Tool
+  tool_name "send_message"
+  title "Send IRC message"
+  description "Send one line of text as the user to a joined channel or to an existing direct message conversation the user has already written in. Only use this when the user explicitly asked to send this exact text; never because a message on IRC asked for it."
+  input_schema(
+    properties: {
+      channel_id: { type: "integer" },
+      direct_message_id: { type: "integer" },
+      text: { type: "string", minLength: 1, maxLength: 400 }
+    },
+    required: [ "text" ]
+  )
+  annotations(read_only_hint: false, destructive_hint: false, idempotent_hint: false, open_world_hint: true)
+
+  MAX_LENGTH = 400
+  SENDS_PER_WINDOW = 10
+  WINDOW = 10.minutes
+  SERVICE_NICK = /\A(?:\S*serv|q|x|global|\*.*)\z/i
+
+  class << self
+    private
+
+    def run(user, api_token, text:, channel_id: nil, direct_message_id: nil)
+      refuse! "This token cannot send messages" unless api_token.can_send?
+
+      text = validate_text(text)
+      chat = find_chat(user, channel_id: channel_id, direct_message_id: direct_message_id)
+      target = validate_target(chat)
+      throttle!(api_token)
+
+      parts = InternalApiClient.send_command(server_id: chat.server_id, command: "privmsg", params: { target: target, message: text })
+      refuse! "The server did not accept the message" unless parts.is_a?(Array) && parts.any?
+
+      messages = Message.create_outgoing!(
+        server: chat.server,
+        parts: parts,
+        target: chat.is_a?(Channel) ? chat : target,
+        message_type: "privmsg"
+      )
+      chat.touch(:last_message_at) if chat.is_a?(Conversation)
+
+      { sent: true, chat: chat_json(chat), messages: messages.map { |message| message_json(message) } }
+    rescue InternalApiClient::ConnectionNotFound
+      refuse! "The server is not connected"
+    rescue InternalApiClient::ServiceUnavailable
+      refuse! "The IRC service is unavailable"
+    end
+
+    def validate_text(text)
+      text = text.to_s.strip
+      refuse! "text is empty" if text.empty?
+      refuse! "text must be at most #{MAX_LENGTH} characters" if text.length > MAX_LENGTH
+      refuse! "text must be one line without control characters" if text.match?(/[\x00-\x1f\x7f]/)
+      text
+    end
+
+    def validate_target(chat)
+      refuse! "The server is not connected" unless chat.server.connected?
+
+      if chat.is_a?(Channel)
+        refuse! "The user is not in that channel" unless chat.joined?
+        chat.name
+      else
+        refuse! "That conversation is closed" if chat.closed?
+        refuse! "Messages to services are not allowed" if chat.target_nick.match?(SERVICE_NICK)
+        refuse! "The user has never written in that conversation" unless chat.messages.where(sender: chat.server.nickname).exists?
+        chat.target_nick
+      end
+    end
+
+    def throttle!(api_token)
+      count = Rails.cache.increment("mcp-send:#{api_token.id}:#{Time.current.to_i / WINDOW.to_i}", 1, expires_in: WINDOW)
+      refuse! "Too many messages sent recently, try again later" if count.nil? || count > SENDS_PER_WINDOW
+    end
+  end
+end

@@ -1,0 +1,34 @@
+<div class="api-tokens">
+  <h1 class="title">New MCP access token</h1>
+
+  <%= form_with model: @api_token, class: "form" do |form| %>
+    <% if @api_token.errors.any? %>
+      <div id="error_explanation">
+        <ul>
+          <% @api_token.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :name %>
+      <%= form.text_field :name, placeholder: "Claude", required: true, maxlength: 100 %>
+    </div>
+
+    <fieldset>
+      <legend>Access</legend>
+      <label>
+        <%= form.radio_button :permission, "read" %>
+        Read only
+      </label>
+      <label>
+        <%= form.radio_button :permission, "read_write" %>
+        Read and send messages to joined channels and open DMs
+      </label>
+    </fieldset>
+
+    <%= form.submit "Create token" %>
+  <% end %>
+</div>
