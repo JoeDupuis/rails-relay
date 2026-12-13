@@ -4,6 +4,7 @@ class Channel < ApplicationRecord
   belongs_to :server
   has_many :channel_users, dependent: :destroy
   has_many :messages, dependent: :destroy
+  has_many :api_token_send_targets, dependent: :delete_all
 
   validates :name, presence: true, format: { with: /\A[#&].+\z/ }
   validates :name, uniqueness: { scope: :server_id }

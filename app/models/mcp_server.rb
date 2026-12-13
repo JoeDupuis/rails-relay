@@ -33,6 +33,7 @@ class McpServer
       version: "1.0.0",
       instructions: INSTRUCTIONS,
       tools: tools,
+      capabilities: { tools: {} },
       server_context: { api_token: api_token, user: api_token.user },
       configuration: MCP::Configuration.new(
         exception_reporter: ->(exception, _context) { Rails.error.report(exception, handled: true, source: "mcp") }

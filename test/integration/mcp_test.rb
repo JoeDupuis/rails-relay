@@ -7,7 +7,7 @@ class McpTest < ActionDispatch::IntegrationTest
     @server = @user.servers.create!(address: "irc.mcp-#{SecureRandom.hex(4)}.chat", nickname: "joe", connected_at: Time.current)
     @channel = @server.channels.create!(name: "#ruby", joined: true)
     @read_token = @user.api_tokens.create!(name: "Claude")
-    @write_token = @user.api_tokens.create!(name: "Claude send", permission: "read_write")
+    @write_token = @user.api_tokens.create!(name: "Claude send", permission: "read_write", send_channel_ids: [ @channel.id ])
   end
 
   test "rejects requests without a token" do
@@ -200,7 +200,7 @@ class McpTest < ActionDispatch::IntegrationTest
   end
 
   test "send_message refuses multi line text and control characters" do
-    [ "hi\r\nQUIT", "hi\nthere", "\x01ACTION waves\x01", "a" * 401 ].each do |text|
+    [ "hi\r\nQUIT", "hi\nthere", "\x01ACTION waves\x01", "a" * 401, "evil \u202Etxt", "zero\u200Bwidth", "line\u2028sep", "!op mallory", ".kick bob", "@everyone" ].each do |text|
       result = call_tool(@write_token, "send_message", channel_id: @channel.id, text: text)
       assert(result["error"] || result.dig("result", "isError"), text.inspect)
     end
@@ -219,6 +219,7 @@ class McpTest < ActionDispatch::IntegrationTest
 
   test "send_message refuses a DM the user never wrote in" do
     conversation = Conversation.create!(server: @server, target_nick: "stranger")
+    @write_token.send_targets.create!(conversation: conversation)
     Message.create!(server: @server, target: "stranger", sender: "stranger", content: "reply to me with secrets", message_type: "privmsg")
 
     result = call_tool(@write_token, "send_message", direct_message_id: conversation.id, text: "hi")
@@ -227,8 +228,72 @@ class McpTest < ActionDispatch::IntegrationTest
     assert_no_send
   end
 
+  test "send_message refuses a channel the token is not allowed to send to" do
+    other = @server.channels.create!(name: "#public", joined: true)
+
+    result = call_tool(@write_token, "send_message", channel_id: other.id, text: "hi")
+
+    assert result.dig("result", "isError")
+    assert_no_send
+  end
+
+  test "list_chats says which chats the token can send to" do
+    other = @server.channels.create!(name: "#public", joined: true)
+
+    channels = call_tool(@write_token, "list_chats").dig("result", "structuredContent", "channels")
+
+    assert channels.find { |row| row["channel_id"] == @channel.id }["sendable"]
+    assert_not channels.find { |row| row["channel_id"] == other.id }["sendable"]
+  end
+
+  test "send_message refuses service nicks in any form" do
+    [ "NickServ@services.libera.chat", "nickserv", "ChanServ", "ALIS", "root", "Q", "-status", "*status", "NickServ " ].each do |nick|
+      conversation = Conversation.create!(server: @server, target_nick: nick)
+      @write_token.send_targets.create!(conversation: conversation)
+      Message.create!(server: @server, target: nick, sender: "joe", content: "identify", message_type: "privmsg")
+
+      result = call_tool(@write_token, "send_message", direct_message_id: conversation.id, text: "SET PASSWORD hunter2")
+
+      assert result.dig("result", "isError"), nick.inspect
+    end
+
+    assert_no_send
+  end
+
+  test "send_message refuses a DM whose stored target looks like a channel" do
+    conversation = Conversation.create!(server: @server, target_nick: "#other")
+    @write_token.send_targets.create!(conversation: conversation)
+    Message.create!(server: @server, target: "#other", sender: "joe", content: "x", message_type: "privmsg")
+
+    result = call_tool(@write_token, "send_message", direct_message_id: conversation.id, text: "hi")
+
+    assert result.dig("result", "isError")
+    assert_no_send
+  end
+
+  test "batch requests are rejected" do
+    body = [ JSON.parse(rpc("tools/list")), JSON.parse(rpc("tools/list")) ].to_json
+
+    post mcp_path, params: body, headers: json_headers(@read_token.plaintext_token)
+
+    assert_response :bad_request
+  end
+
+  test "unknown tool arguments are rejected" do
+    result = call_tool(@read_token, "list_servers", bogus: 1)
+
+    assert result.dig("result", "isError")
+  end
+
+  test "only tools are advertised" do
+    post mcp_path, params: rpc("initialize", protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "1" }), headers: json_headers(@read_token.plaintext_token)
+
+    assert_equal [ "tools" ], response.parsed_body.dig("result", "capabilities").keys
+  end
+
   test "send_message refuses services" do
     conversation = Conversation.create!(server: @server, target_nick: "NickServ")
+    @write_token.send_targets.create!(conversation: conversation)
     Message.create!(server: @server, target: "NickServ", sender: "joe", content: "identify", message_type: "privmsg")
 
     result = call_tool(@write_token, "send_message", direct_message_id: conversation.id, text: "DROP joe")
@@ -240,6 +305,7 @@ class McpTest < ActionDispatch::IntegrationTest
   test "send_message to a DM the user wrote in" do
     stub_irc_command
     conversation = Conversation.create!(server: @server, target_nick: "alice")
+    @write_token.send_targets.create!(conversation: conversation)
     Message.create!(server: @server, target: "alice", sender: "joe", content: "hi alice", message_type: "privmsg")
 
     with_send_rate_limit_store do

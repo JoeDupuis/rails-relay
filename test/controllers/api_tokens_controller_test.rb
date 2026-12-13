@@ -61,4 +61,40 @@ class ApiTokensControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
     assert ApiToken.exists?(other.id)
   end
+
+  test "a read and send token needs chats and only accepts the user's own" do
+    server = @user.servers.create!(address: "irc.tokens-#{SecureRandom.hex(4)}.chat", nickname: "joe")
+    channel = server.channels.create!(name: "#mine", joined: true)
+    jane_server = users(:jane).servers.create!(address: "irc.jane-#{SecureRandom.hex(4)}.chat", nickname: "jane")
+    jane_channel = jane_server.channels.create!(name: "#hers", joined: true)
+
+    get new_api_token_path
+    assert_response :success
+    assert_includes response.body, "#mine"
+    assert_not_includes response.body, "#hers"
+
+    assert_no_difference -> { ApiToken.count } do
+      post api_tokens_path, params: { api_token: { name: "Claude", permission: "read_write" } }
+    end
+    assert_response :unprocessable_entity
+
+    assert_no_difference -> { ApiToken.count } do
+      post api_tokens_path, params: { api_token: { name: "Claude", permission: "read_write", send_channel_ids: [ jane_channel.id ] } }
+    end
+
+    post api_tokens_path, params: { api_token: { name: "Claude", permission: "read_write", send_channel_ids: [ channel.id, jane_channel.id ] } }
+    api_token = @user.api_tokens.last
+    assert_equal [ channel ], api_token.send_targets.map(&:chat)
+    assert api_token.can_send_to?(channel)
+    assert_not api_token.can_send_to?(jane_channel)
+  end
+
+  test "resetting the password revokes tokens" do
+    @user.api_tokens.create!(name: "Claude")
+    token = @user.password_reset_token
+
+    put password_path(token), params: { password: "newpassword123", password_confirmation: "newpassword123" }
+
+    assert_empty @user.api_tokens.reload
+  end
 end

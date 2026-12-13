@@ -10,7 +10,8 @@ class McpServer::ReadMessages < McpServer::Tool
       before_id: { type: "integer", description: "Only messages older than this message id" },
       after_id: { type: "integer", description: "Only messages newer than this message id" },
       unread_only: { type: "boolean", description: "Only messages after the user's read marker" }
-    }
+    },
+    additionalProperties: false
   )
   annotations(read_only_hint: true, destructive_hint: false, idempotent_hint: true, open_world_hint: false)
 

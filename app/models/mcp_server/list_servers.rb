@@ -2,7 +2,7 @@ class McpServer::ListServers < McpServer::Tool
   tool_name "list_servers"
   title "List IRC servers"
   description "List the user's IRC servers with their nickname and whether they are connected."
-  input_schema(properties: {})
+  input_schema(properties: {}, additionalProperties: false)
   annotations(read_only_hint: true, destructive_hint: false, idempotent_hint: true, open_world_hint: false)
 
   class << self

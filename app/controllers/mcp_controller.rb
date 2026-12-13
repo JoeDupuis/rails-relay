@@ -1,5 +1,7 @@
 class McpController < ActionController::API
-  MAX_BODY_BYTES = 256.kilobytes
+  MAX_BODY_BYTES = McpRequestSizeLimit::MAX_BYTES
+
+  wrap_parameters false
 
   before_action :prevent_caching
   before_action :reject_foreign_origin
@@ -17,6 +19,7 @@ class McpController < ActionController::API
 
     body = request.raw_post
     return head(:content_too_large) if body.bytesize > MAX_BODY_BYTES
+    return render(json: batch_not_supported, status: :bad_request) if body.lstrip.start_with?("[")
 
     response_json = McpServer.new(api_token: @api_token).handle_json(body)
 
@@ -48,6 +51,10 @@ class McpController < ActionController::API
     return if origin.blank? || origin == request.base_url
 
     head :forbidden
+  end
+
+  def batch_not_supported
+    { jsonrpc: "2.0", id: nil, error: { code: -32600, message: "Batch requests are not supported" } }
   end
 
   def method_not_allowed

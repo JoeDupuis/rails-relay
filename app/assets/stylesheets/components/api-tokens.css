@@ -89,3 +89,10 @@
     color: var(--color-text-muted);
   }
 }
+
+.api-tokens > .form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: var(--space-md) 0;
+}

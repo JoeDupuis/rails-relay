@@ -11,7 +11,8 @@ class McpServer::SearchMessages < McpServer::Tool
       sender: { type: "string", maxLength: 100, description: "Exact nickname, case insensitive" },
       limit: { type: "integer", minimum: 1, maximum: 100, description: "Defaults to 25" }
     },
-    required: [ "query" ]
+    required: [ "query" ],
+    additionalProperties: false
   )
   annotations(read_only_hint: true, destructive_hint: false, idempotent_hint: true, open_world_hint: false)
 

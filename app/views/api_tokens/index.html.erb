@@ -16,7 +16,7 @@
           <div class="details">
             <span class="name"><%= api_token.name %></span>
             <span class="meta">
-              <%= api_token.can_send? ? "Read and send" : "Read only" %>
+              <%= api_token.can_send? ? "Read, send to #{api_token.send_targets.filter_map { |target| target.channel&.name || target.conversation&.target_nick }.to_sentence}" : "Read only" %>
               · created <%= time_ago_in_words(api_token.created_at) %> ago
               · <%= api_token.last_used_at ? "last used #{time_ago_in_words(api_token.last_used_at)} ago" : "never used" %>
             </span>
