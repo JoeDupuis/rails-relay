@@ -89,6 +89,17 @@ class ApiTokensControllerTest < ActionDispatch::IntegrationTest
     assert_not api_token.can_send_to?(jane_channel)
   end
 
+  test "validating twice does not duplicate send targets" do
+    server = @user.servers.create!(address: "irc.dup-#{SecureRandom.hex(4)}.chat", nickname: "joe")
+    channel = server.channels.create!(name: "#mine", joined: true)
+    api_token = @user.api_tokens.new(name: "Claude", permission: "read_write", send_channel_ids: [ channel.id.to_s ])
+
+    assert api_token.valid?
+    api_token.save!
+
+    assert_equal 1, api_token.send_targets.count
+  end
+
   test "resetting the password revokes tokens" do
     @user.api_tokens.create!(name: "Claude")
     token = @user.password_reset_token

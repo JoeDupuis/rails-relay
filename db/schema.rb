@@ -45,9 +45,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_020000) do
     t.integer "conversation_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["api_token_id", "channel_id"], name: "index_api_token_send_targets_on_api_token_id_and_channel_id", unique: true
+    t.index ["api_token_id", "conversation_id"], name: "idx_on_api_token_id_conversation_id_ff22789bf6", unique: true
     t.index ["api_token_id"], name: "index_api_token_send_targets_on_api_token_id"
     t.index ["channel_id"], name: "index_api_token_send_targets_on_channel_id"
     t.index ["conversation_id"], name: "index_api_token_send_targets_on_conversation_id"
+    t.check_constraint "(channel_id IS NULL) <> (conversation_id IS NULL)", name: "api_token_send_targets_one_chat"
   end
 
   create_table "api_tokens", force: :cascade do |t|

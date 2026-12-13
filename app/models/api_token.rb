@@ -34,15 +34,15 @@ class ApiToken < ApplicationRecord
   private_class_method :digest_key
 
   def can_send?
-    read_write?
+    read_write? && sendable_ids.values.any?(&:any?)
   end
 
   def can_send_to?(chat)
-    return false unless can_send?
+    return false unless read_write?
 
     case chat
-    when Channel then send_targets.exists?(channel_id: chat.id)
-    when Conversation then send_targets.exists?(conversation_id: chat.id)
+    when Channel then sendable_ids[:channels].include?(chat.id)
+    when Conversation then sendable_ids[:conversations].include?(chat.id)
     else false
     end
   end
@@ -61,8 +61,16 @@ class ApiToken < ApplicationRecord
     self.token_digest = self.class.digest(@plaintext_token)
   end
 
+  def sendable_ids
+    @sendable_ids ||= {
+      channels: send_targets.where.not(channel_id: nil).pluck(:channel_id).to_set,
+      conversations: send_targets.where.not(conversation_id: nil).pluck(:conversation_id).to_set
+    }
+  end
+
   def build_send_targets
     return unless read_write? && user
+    return if send_targets.any?
 
     owned_channels.where(id: Array(send_channel_ids).compact_blank).find_each do |channel|
       send_targets.build(channel: channel)

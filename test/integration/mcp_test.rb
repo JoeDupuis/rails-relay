@@ -200,7 +200,7 @@ class McpTest < ActionDispatch::IntegrationTest
   end
 
   test "send_message refuses multi line text and control characters" do
-    [ "hi\r\nQUIT", "hi\nthere", "\x01ACTION waves\x01", "a" * 401, "evil \u202Etxt", "zero\u200Bwidth", "line\u2028sep", "!op mallory", ".kick bob", "@everyone" ].each do |text|
+    [ "hi\r\nQUIT", "hi\nthere", "\x01ACTION waves\x01", "a" * 401, "evil \u202Etxt", "zero\u200Bwidth", "line\u2028sep", "!op mallory", ".kick bob", "@everyone", "~op", "$op", "?op", "\u00A0!op", "hidden\uFE0Fdata", "fill\u3164er", "nb\u00A0sp" ].each do |text|
       result = call_tool(@write_token, "send_message", channel_id: @channel.id, text: text)
       assert(result["error"] || result.dig("result", "isError"), text.inspect)
     end
@@ -269,6 +269,35 @@ class McpTest < ActionDispatch::IntegrationTest
 
     assert result.dig("result", "isError")
     assert_no_send
+  end
+
+  test "send_message accepts accents, emoji and quotes" do
+    stub_irc_command
+
+    with_send_rate_limit_store do
+      [ "Ca va? e\u0301te\u0301", "\u{1F600} nice", "\"quoted\" text" ].each do |text|
+        result = call_tool(@write_token, "send_message", channel_id: @channel.id, text: text)
+        assert_equal true, result.dig("result", "structuredContent", "sent"), text.inspect
+      end
+    end
+  end
+
+  test "a send token whose chats are gone no longer offers send_message" do
+    @channel.destroy!
+
+    assert_not_includes tool_names(@write_token.reload), "send_message"
+  end
+
+  test "oversized bodies are refused on every path variant before auth" do
+    big = "{" + (" " * (McpRequestSizeLimit::MAX_BYTES + 1)) + "}"
+
+    [ "/mcp", "/mcp/", "/mcp.json", "//mcp" ].each do |path|
+      post path, params: big, headers: { "Content-Type" => "application/json" }
+      assert_response :content_too_large, path
+    end
+
+    get "/mcp", headers: { "CONTENT_LENGTH" => (McpRequestSizeLimit::MAX_BYTES + 1).to_s }
+    assert_response :content_too_large
   end
 
   test "batch requests are rejected" do

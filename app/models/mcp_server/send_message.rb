@@ -18,9 +18,9 @@ class McpServer::SendMessage < McpServer::Tool
   WINDOW = 10.minutes
   NICK_FORMAT = /\A[a-zA-Z\[\]\\`_^{|}][a-zA-Z0-9\[\]\\`_^{|}\-]*\z/
   CHANNEL_FORMAT = /\A[#&][^\s,\x00-\x1f\x7f]+\z/
-  SERVICE_NICKS = %w[q x alis root global].freeze
-  INVISIBLE_OR_CONTROL = /[\p{Cc}\p{Cf}  ]/
-  BOT_COMMAND_PREFIX = /\A[!.@]/
+  SERVICE_NICKS = %w[alis root global services].freeze
+  HIDDEN_CHARACTERS = /[\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Mn}\p{Me}\p{Zl}\p{Zp}\u3164\u115F\u1160\uFFA0]|[\p{Zs}&&[^ ]]/
+  ALLOWED_FIRST_CHARACTER = /\A[\p{L}\p{N}\p{So}"'(]/
 
   class << self
     private
@@ -55,11 +55,11 @@ class McpServer::SendMessage < McpServer::Tool
     end
 
     def validate_text(text)
-      text = text.to_s.strip
+      text = text.to_s.unicode_normalize(:nfc).strip
       refuse! "text is empty" if text.empty?
       refuse! "text must be at most #{MAX_LENGTH} characters" if text.length > MAX_LENGTH
-      refuse! "text must be one line without control or invisible characters" if text.match?(INVISIBLE_OR_CONTROL)
-      refuse! "text must not start with a bot command prefix (! . @)" if text.match?(BOT_COMMAND_PREFIX)
+      refuse! "text must be one line without control, invisible or unusual space characters" if text.match?(HIDDEN_CHARACTERS)
+      refuse! "text must start with a letter, digit, emoji, quote or parenthesis, so it cannot trigger bot commands" unless text.match?(ALLOWED_FIRST_CHARACTER)
       text
     end
 
@@ -82,7 +82,7 @@ class McpServer::SendMessage < McpServer::Tool
 
     def service?(nick)
       name = nick.downcase
-      name.end_with?("serv") || SERVICE_NICKS.include?(name)
+      name.length <= 2 || name.end_with?("serv") || SERVICE_NICKS.include?(name)
     end
 
     def throttle!(api_token)

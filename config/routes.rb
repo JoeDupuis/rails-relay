@@ -27,7 +27,7 @@ Rails.application.routes.draw do
   resource :ison, only: [ :show ]
 
   resources :api_tokens, only: [ :index, :new, :create, :destroy ]
-  resource :mcp, only: [ :show, :create, :destroy ], controller: "mcp"
+  resource :mcp, only: [ :show, :create, :destroy ], controller: "mcp", format: false
 
   namespace :internal do
     namespace :irc do
