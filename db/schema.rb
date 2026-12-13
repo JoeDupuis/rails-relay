@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_020000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -37,6 +37,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_220000) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "api_token_send_targets", force: :cascade do |t|
+    t.integer "api_token_id", null: false
+    t.integer "channel_id"
+    t.integer "conversation_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["api_token_id", "channel_id"], name: "index_api_token_send_targets_on_api_token_id_and_channel_id", unique: true
+    t.index ["api_token_id", "conversation_id"], name: "idx_on_api_token_id_conversation_id_ff22789bf6", unique: true
+    t.index ["api_token_id"], name: "index_api_token_send_targets_on_api_token_id"
+    t.index ["channel_id"], name: "index_api_token_send_targets_on_channel_id"
+    t.index ["conversation_id"], name: "index_api_token_send_targets_on_conversation_id"
+    t.check_constraint "(channel_id IS NULL) <> (conversation_id IS NULL)", name: "api_token_send_targets_one_chat"
+  end
+
+  create_table "api_tokens", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "name", null: false
+    t.string "token_digest", null: false
+    t.string "permission", default: "read", null: false
+    t.datetime "last_used_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["token_digest"], name: "index_api_tokens_on_token_digest", unique: true
+    t.index ["user_id"], name: "index_api_tokens_on_user_id"
   end
 
   create_table "channel_users", force: :cascade do |t|
@@ -136,6 +162,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_220000) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "api_token_send_targets", "api_tokens", on_delete: :cascade
+  add_foreign_key "api_token_send_targets", "channels", on_delete: :cascade
+  add_foreign_key "api_token_send_targets", "conversations", on_delete: :cascade
+  add_foreign_key "api_tokens", "users"
   add_foreign_key "channel_users", "channels"
   add_foreign_key "channels", "servers"
   add_foreign_key "conversations", "servers"

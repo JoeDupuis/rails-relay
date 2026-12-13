@@ -1,0 +1,98 @@
+.api-tokens {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+
+  & > .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  & .title {
+    font-size: var(--font-xl);
+    margin: 0;
+  }
+
+  & .hint {
+    font-size: var(--font-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  & .action {
+    align-self: flex-start;
+    padding: var(--space-xs) var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: var(--font-sm);
+    text-decoration: none;
+  }
+
+  & > .secret {
+    width: 100%;
+    font-family: monospace;
+    padding: var(--space-sm);
+  }
+
+  & > .items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  & > .items > .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  & > .items > .item > .details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  & > .items > .item > .details > .name {
+    font-weight: 600;
+  }
+
+  & > .items > .item > .details > .meta {
+    font-size: var(--font-xs);
+    color: var(--color-text-muted);
+  }
+
+  & > .items > .item > form > .revoke {
+    padding: var(--space-xs) var(--space-md);
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  & > .empty {
+    color: var(--color-text-muted);
+  }
+}
+
+.api-tokens > .form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: var(--space-md) 0;
+}

@@ -1,0 +1,31 @@
+<div class="api-tokens">
+  <div class="header">
+    <h1 class="title">MCP access tokens</h1>
+    <%= link_to "New token", new_api_token_path, class: "action", data: { qa: "new-api-token" } %>
+  </div>
+
+  <p class="hint">
+    Tokens let an MCP client such as Claude read your IRC history at
+    <code><%= mcp_url %></code>. Send them as <code>Authorization: Bearer &lt;token&gt;</code>.
+  </p>
+
+  <% if @api_tokens.any? %>
+    <ul class="items">
+      <% @api_tokens.each do |api_token| %>
+        <li class="item" data-qa="api-token">
+          <div class="details">
+            <span class="name"><%= api_token.name %></span>
+            <span class="meta">
+              <%= api_token.can_send? ? "Read, send to #{api_token.send_targets.filter_map { |target| target.channel&.name || target.conversation&.target_nick }.to_sentence}" : "Read only" %>
+              · created <%= time_ago_in_words(api_token.created_at) %> ago
+              · <%= api_token.last_used_at ? "last used #{time_ago_in_words(api_token.last_used_at)} ago" : "never used" %>
+            </span>
+          </div>
+          <%= button_to "Revoke", api_token_path(api_token), method: :delete, class: "revoke", form: { data: { turbo_confirm: "Revoke #{api_token.name}?" } }, data: { qa: "revoke-api-token" } %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="empty">No tokens yet</p>
+  <% end %>
+</div>

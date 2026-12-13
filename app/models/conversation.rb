@@ -2,6 +2,7 @@ class Conversation < ApplicationRecord
   include Turbo::Broadcastable
 
   belongs_to :server
+  has_many :api_token_send_targets, dependent: :delete_all
 
   validates :target_nick, presence: true
   validates :target_nick, uniqueness: { scope: :server_id }

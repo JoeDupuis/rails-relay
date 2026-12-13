@@ -80,6 +80,11 @@
     font-size: var(--font-sm);
   }
 
+  & > .usermenu > .tokens {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
   & > .usermenu > .signout:hover {
     background: var(--color-surface-raised);
   }

@@ -1,0 +1,18 @@
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+
+<div class="api-tokens">
+  <h1 class="title">Token created</h1>
+
+  <p class="hint">Copy it now. It is stored hashed and will not be shown again.</p>
+
+  <input class="secret" type="text" readonly value="<%= @api_token.plaintext_token %>" data-qa="api-token-secret">
+
+  <p class="hint">
+    MCP server URL: <code><%= mcp_url %></code><br>
+    Header: <code>Authorization: Bearer &lt;token&gt;</code>
+  </p>
+
+  <%= link_to "Done", api_tokens_path, class: "action" %>
+</div>
