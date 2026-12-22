@@ -2,31 +2,56 @@
   & > .link {
     display: flex;
     align-items: center;
-    min-height: 32px;
-    margin: 1px var(--space-sm);
+    gap: 8px;
+    height: 34px;
     padding: 0 10px;
     border-radius: 8px;
-    color: var(--color-text);
+    color: var(--color-text-muted);
     text-decoration: none;
   }
 
-  & > .link:hover {
-    background: var(--color-gray-200);
-  }
-
-  & > .link > .badge {
-    margin-left: auto;
-    background: var(--color-gray-300);
-    color: var(--color-gray-800);
-    font-size: var(--font-xs);
-    line-height: 20px;
-    padding: 0 var(--space-sm);
-    border-radius: var(--radius-full);
-    min-width: 20px;
+  & > .link > .label > .glyph {
+    display: inline-block;
+    width: 10px;
+    margin-right: 8px;
+    color: #8a909a;
     text-align: center;
   }
 
+  & > .link > .label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & > .link:hover {
+    background: var(--color-chrome-hover);
+  }
+
+  & > .link > .badge {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background: #dfe3ea;
+    color: #3b414b;
+    font-size: var(--font-xs);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  & > .link > .badge.-mention {
+    background: #d6453d;
+    color: white;
+  }
+
   &.-unread > .link {
+    color: var(--color-text);
     font-weight: 600;
   }
 
@@ -36,8 +61,12 @@
     font-weight: 600;
   }
 
+  &.-active > .link > .label > .glyph {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
   &.-active > .link > .badge {
-    background: white;
-    color: var(--color-primary);
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
   }
 }

@@ -1,10 +1,10 @@
 .app-header {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
-  padding: 0 var(--space-md);
-  background: var(--color-gray-100);
-  border-bottom: 1px solid var(--color-border);
+  gap: var(--space-sm);
+  padding: 0 var(--space-sm);
+  background: var(--color-chrome);
+  border-bottom: 1px solid var(--color-chrome-border);
   height: var(--header-height);
 
   & > .logo {
@@ -14,18 +14,14 @@
     text-decoration: none;
   }
 
-  & > .logo:hover {
-    color: var(--color-primary);
-  }
-
   & > .spacer {
     flex: 1;
   }
 
   & > .hamburger {
-    display: none;
     width: 40px;
     height: 40px;
+    display: flex;
     align-items: center;
     justify-content: center;
     background: none;
@@ -35,100 +31,34 @@
     cursor: pointer;
   }
 
-  & > .notifications {
-    position: relative;
-  }
-
   & > .notifications > .bell {
-    background: none;
-    border: none;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    color: var(--color-gray-700);
-    cursor: pointer;
     position: relative;
-    text-decoration: none;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  & > .notifications > .bell:hover {
-    background: var(--color-gray-200);
+    border-radius: 8px;
+    color: var(--color-gray-700);
+    text-decoration: none;
   }
 
   & > .notifications > .bell > .badge {
     position: absolute;
-    top: 0;
-    right: 0;
+    top: 4px;
+    right: 4px;
+    min-width: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: var(--radius-full);
     background: var(--color-danger);
     color: white;
-    font-size: var(--font-xs);
-    padding: 0 var(--space-xs);
-    border-radius: var(--radius-full);
-    min-width: 16px;
+    font-size: 10px;
+    line-height: 16px;
     text-align: center;
   }
 
   & > .notifications > .bell > .badge.-hidden {
     display: none;
-  }
-
-  & > .usermenu {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    min-width: 0;
-    font-size: var(--font-sm);
-    color: var(--color-text-muted);
-  }
-
-  & > .usermenu .signout {
-    white-space: nowrap;
-    background: none;
-    border: 1px solid var(--color-gray-400);
-    border-radius: 8px;
-    padding: 4px 10px;
-    color: var(--color-text);
-    cursor: pointer;
-    font-size: var(--font-sm);
-  }
-
-  & > .usermenu > .email {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  & > .usermenu > .tokens {
-    white-space: nowrap;
-    color: var(--color-text-muted);
-    text-decoration: none;
-  }
-
-  & > .usermenu .signout:hover {
-    background: var(--color-gray-200);
-  }
-
-  @media (max-width: 1023px) {
-    & > .hamburger {
-      display: flex;
-    }
-  }
-
-  @media (max-width: 767px) {
-    & > .usermenu > .email {
-      display: none;
-    }
-  }
-
-  @media (max-width: 479px) {
-    gap: var(--space-sm);
-    padding: 0 var(--space-sm);
-
-    & > .logo {
-      display: none;
-    }
   }
 }

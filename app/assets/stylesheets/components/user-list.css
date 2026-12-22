@@ -1,6 +1,28 @@
 .user-list {
   & > .drawer-header {
-    display: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header-height);
+    box-sizing: border-box;
+    padding: 0 12px 0 18px;
+    border-bottom: 1px solid var(--color-chrome-border);
+  }
+
+  & > .drawer-header > .title {
+    font-weight: 600;
+  }
+
+  & > .drawer-header > .close {
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    line-height: 1;
   }
 
   & > .content {
@@ -22,31 +44,6 @@
     list-style: none;
     padding: 0;
     margin: 0;
-  }
-
-  @media (max-width: 1023px) {
-    & > .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    & > .drawer-header > .title {
-      margin: 0;
-      font-size: var(--font-base);
-      font-weight: 600;
-    }
-
-    & > .drawer-header > .close {
-      font-size: 24px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      line-height: 1;
-    }
   }
 }
 

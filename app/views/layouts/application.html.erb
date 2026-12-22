@@ -24,15 +24,17 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body data-controller="visibility-refresh">
+  <body data-controller="visibility-refresh app-version" data-app-version-url-value="<%= version_path %>" data-app-version-current-value="<%= app_version %>">
     <% if authenticated? %>
-      <div class="app-layout <%= '-no-userlist' unless content_for?(:userlist) %>" data-controller="sidebar userlist-drawer">
+      <div class="app-layout <%= '-no-userlist' unless content_for?(:userlist) %>" data-controller="sidebar userlist-drawer notifications" data-notifications-user-id-value="<%= Current.user.id %>">
         <header class="app-header header">
           <%= render "shared/header" %>
         </header>
 
-        <nav class="sidebar channel-sidebar" data-sidebar-target="sidebar" data-controller="ison">
+        <nav class="sidebar channel-sidebar" data-sidebar-target="sidebar" data-controller="ison sidebar-search" aria-label="Chats">
+          <%= render "shared/sidebar_search" %>
           <%= render "shared/sidebar" %>
+          <%= render "shared/sidebar_footer" %>
         </nav>
 
         <main class="main">

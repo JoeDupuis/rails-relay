@@ -2,9 +2,9 @@ class Conversation::MessagesController < ApplicationController
   before_action :set_conversation
 
   def index
-    messages = @conversation.messages
+    messages = @conversation.messages.includes(server: :user)
                             .where("id < ?", params[:before_id])
-                            .order(created_at: :desc)
+                            .order(created_at: :desc, id: :desc)
                             .limit(50)
                             .reverse
 

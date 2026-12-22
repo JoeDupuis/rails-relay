@@ -303,4 +303,35 @@ class MessageTest < ActiveSupport::TestCase
     assert_nil message.playback_time
     assert_equal "[note] hello", message.display_content
   end
+
+  test "local time and day boundaries follow the user's time zone" do
+    @user.update!(time_zone: "America/Vancouver")
+    server = @user.servers.create!(address: "irc.example.com", nickname: "testnick")
+    channel = Channel.create!(server: server, name: "#ruby")
+    late = Message.create!(server: server, channel: channel, sender: "alice", message_type: "privmsg", content: "late", created_at: Time.utc(2026, 12, 23, 6, 0))
+    later = Message.create!(server: server, channel: channel, sender: "alice", message_type: "privmsg", content: "later", created_at: Time.utc(2026, 12, 23, 8, 30))
+
+    assert_equal 22, late.local_time.day
+    assert_equal 23, later.local_time.day
+    assert later.starts_new_day?(late)
+    assert_not later.continues?(late)
+  end
+
+  test "bouncer status lines are system lines" do
+    assert Message.new(sender: "***", message_type: "privmsg").system?
+    assert Message.new(sender: "alice", message_type: "join").system?
+    assert_not Message.new(sender: "alice", message_type: "privmsg").system?
+  end
+
+  test "channel counts unread mentions of the user's nick" do
+    server = @user.servers.create!(address: "irc.example.com", nickname: "nightowl")
+    channel = Channel.create!(server: server, name: "#help", joined: true)
+    read = Message.create!(server: server, channel: channel, sender: "kenji_", message_type: "privmsg", content: "hi")
+    channel.update!(last_read_message_id: read.id)
+    Message.create!(server: server, channel: channel, sender: "kenji_", message_type: "privmsg", content: "NightOwl can you help?")
+    Message.create!(server: server, channel: channel, sender: "kenji_", message_type: "privmsg", content: "anyone?")
+
+    assert_equal 1, channel.unread_mentions_count
+    assert_equal 2, channel.unread_count
+  end
 end

@@ -71,4 +71,25 @@ class MessagesHelperTest < ActionView::TestCase
     result = format_message(message)
     assert result.html_safe?
   end
+
+  test "linkify turns backticks into inline code" do
+    assert_equal "run <code>bin/dev</code> now", linkify("run `bin/dev` now")
+  end
+
+  test "linkify marks mentions of the given nick" do
+    result = linkify("hey nightowl, and nightowl_bot", mention: "nightowl")
+    assert_equal 'hey <mark class="mention">nightowl</mark>, and nightowl_bot', result
+  end
+
+  test "linkify leaves mentions inside URLs alone" do
+    result = linkify("see https://example.org/nightowl", mention: "nightowl")
+    assert_not_includes result, "<mark"
+  end
+
+  test "membership_summary collapses joins and parts" do
+    messages = %w[kenji_ ada lin].map { |nick| Message.new(sender: nick, message_type: "join") } +
+      [ Message.new(sender: "ola", message_type: "part") ]
+
+    assert_equal "kenji_ and 2 others joined · ola left", membership_summary(messages)
+  end
 end

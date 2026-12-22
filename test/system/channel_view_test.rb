@@ -85,7 +85,7 @@ class ChannelViewTest < ApplicationSystemTestCase
     assert_selector ".channel-view"
 
     assert_selector ".message-input .field"
-    assert_selector ".message-input input[value='Send']"
+    assert_selector ".message-input .submit[aria-label='Send']"
   end
 
   test "shows disabled message when not connected" do

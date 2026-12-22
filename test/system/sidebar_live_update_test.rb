@@ -41,9 +41,7 @@ class SidebarLiveUpdateTest < ApplicationSystemTestCase
     sign_in_as(@user)
     visit server_path(server)
 
-    within ".channels-section" do
-      assert_no_selector ".channel-item", text: "#test-#{@test_id}"
-    end
+    assert_no_selector ".channel-item", text: "#test-#{@test_id}"
 
     IrcEventHandler.handle(server, {
       type: "join",

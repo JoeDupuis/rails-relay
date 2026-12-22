@@ -2,9 +2,9 @@ class MessagesController < ApplicationController
   before_action :set_target
 
   def index
-    messages = @channel.messages
+    messages = @channel.messages.includes(server: :user)
                        .where("id < ?", params[:before_id])
-                       .order(created_at: :desc)
+                       .order(created_at: :desc, id: :desc)
                        .limit(50)
                        .reverse
 

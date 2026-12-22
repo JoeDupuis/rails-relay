@@ -15,6 +15,14 @@ export default class extends Controller {
     document.removeEventListener("keydown", this.boundKeydown)
   }
 
+  toggle() {
+    if (this.hasDrawerTarget && this.drawerTarget.classList.contains("-open")) {
+      this.close()
+    } else {
+      this.open()
+    }
+  }
+
   open() {
     if (!this.hasDrawerTarget) return
     this.drawerTarget.classList.add("-open")

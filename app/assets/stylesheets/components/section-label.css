@@ -1,5 +1,5 @@
 .section-label {
-  padding: var(--space-sm) var(--space-md) var(--space-xs) 18px;
+  padding: 14px 18px 6px;
   font-size: var(--font-xs);
   font-weight: 600;
   color: var(--color-text-muted);

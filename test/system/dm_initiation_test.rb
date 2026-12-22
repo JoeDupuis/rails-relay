@@ -26,6 +26,7 @@ class DmInitiationTest < ApplicationSystemTestCase
     visit channel_path(channel)
     assert_selector ".user-list"
 
+    find(".userlist-toggle").click
     within ".user-list" do
       click_link "alice"
     end
@@ -42,6 +43,7 @@ class DmInitiationTest < ApplicationSystemTestCase
     visit channel_path(channel)
     assert_no_selector ".channel-sidebar .dm-item", text: "alice"
 
+    find(".userlist-toggle").click
     within ".user-list" do
       click_link "alice"
     end

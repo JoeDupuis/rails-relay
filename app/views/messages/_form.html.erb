@@ -29,7 +29,9 @@
                data-message-form-target="fileInput">
       </label>
     <% end %>
-    <%= f.submit "Send", class: "submit", data: { action: "mousedown->message-form#preventFocusLoss" } %>
+    <%= f.button type: "submit", class: "submit", title: "Send", aria: { label: "Send" }, data: { action: "mousedown->message-form#preventFocusLoss" } do %>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <% end %>
   <% end %>
 <% elsif target_offline %>
   <div class="message-input">

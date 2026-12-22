@@ -1,22 +1,18 @@
 .userlist-backdrop {
-  display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(20, 30, 50, 0.12);
   z-index: 199;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.2s ease;
 
   &.-visible {
     opacity: 1;
+    pointer-events: auto;
   }
 
   @media (max-width: 1023px) {
-    display: block;
-    pointer-events: none;
-
-    &.-visible {
-      pointer-events: auto;
-    }
+    background: rgba(0, 0, 0, 0.3);
   }
 }

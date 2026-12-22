@@ -1,14 +1,18 @@
 .userlist-toggle {
-  display: none;
+  display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-gray-300);
+  border-radius: 8px;
   background: var(--color-surface);
+  color: var(--color-gray-800);
+  font-size: var(--font-sm);
   cursor: pointer;
+  flex-shrink: 0;
 
-  @media (max-width: 1023px) {
-    display: flex;
+  &:hover {
+    background: var(--color-chrome);
   }
 }

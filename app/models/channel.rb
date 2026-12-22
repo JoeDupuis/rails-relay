@@ -28,6 +28,15 @@ class Channel < ApplicationRecord
     messages.where("id > ?", last_read_message_id).count
   end
 
+  def unread_mentions_count
+    return 0 unless last_read_message_id
+
+    messages.where("id > ?", last_read_message_id)
+            .where(message_type: Message::CHAT_TYPES)
+            .where("content LIKE ?", "%#{Channel.sanitize_sql_like(server.nickname)}%")
+            .count
+  end
+
   def unread?
     if last_read_message_id
       messages.where("id > ?", last_read_message_id).exists?

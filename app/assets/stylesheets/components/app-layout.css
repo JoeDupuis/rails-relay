@@ -1,44 +1,68 @@
 .app-layout {
   display: grid;
-  grid-template-rows: var(--header-height) 1fr;
-  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--userlist-width);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   height: 100vh;
   height: var(--app-height, 100dvh);
-  background: var(--color-background);
+  background: var(--color-chrome);
 
   & > .header {
-    grid-column: 1 / -1;
+    display: none;
   }
 
   & > .sidebar {
-    grid-row: 2;
+    grid-row: 1;
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
     overflow-y: auto;
-    background: var(--color-gray-100);
-    border-right: 1px solid var(--color-border);
+    background: var(--color-chrome);
+    border-right: 1px solid var(--color-chrome-border);
   }
 
   & > .main {
-    grid-row: 2;
+    grid-row: 1;
+    grid-column: 2;
     display: flex;
     flex-direction: column;
+    min-width: 0;
     overflow: hidden;
     background: var(--color-surface);
   }
 
   & > .userlist {
-    grid-row: 2;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 260px;
     overflow-y: auto;
-    background: var(--color-gray-100);
-    border-left: 1px solid var(--color-border);
+    background: var(--color-chrome);
+    border-left: 1px solid var(--color-chrome-border);
+    box-shadow: -12px 0 32px rgba(20, 30, 50, 0.12);
+    transform: translateX(100%);
+    transition: transform 0.2s ease;
+    z-index: 200;
   }
 
-  &.-no-userlist {
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  & > .userlist.-open {
+    transform: translateX(0);
   }
 
   @media (max-width: 1023px) {
-    &, &.-no-userlist {
-      grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--header-height) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+
+    & > .header {
+      display: flex;
+      grid-row: 1;
+      grid-column: 1;
+    }
+
+    & > .main {
+      grid-row: 2;
+      grid-column: 1;
     }
 
     & > .sidebar {
@@ -57,90 +81,35 @@
     }
 
     & > .userlist {
-      position: fixed;
       top: var(--header-height);
-      right: 0;
-      bottom: 0;
       width: 240px;
-      transform: translateX(100%);
-      transition: transform 0.2s ease;
-      z-index: 200;
-    }
-
-    & > .userlist.-open {
-      transform: translateX(0);
     }
   }
 
   @media (max-width: 767px) {
-    & > .sidebar {
-      width: 100%;
-    }
-
+    & > .sidebar,
     & > .userlist {
       width: 100%;
     }
   }
+}
 
-  @media (min-width: 1024px) {
-    grid-template-rows: var(--header-height) minmax(0, 1fr) auto;
+@media (display-mode: window-controls-overlay) {
+  .app-layout > .sidebar > .sidebar-top {
+    padding-top: calc(env(titlebar-area-height, 0px) + 4px);
+    app-region: drag;
+  }
 
-    & > .header {
-      display: contents;
-    }
+  .app-layout > .sidebar > .sidebar-top > .sidebar-search {
+    app-region: no-drag;
+  }
 
-    & > .header > .hamburger,
-    & > .header > .spacer {
-      display: none;
-    }
+  .channel-view > .header {
+    app-region: drag;
+    padding-right: max(20px, calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 12px));
+  }
 
-    & > .header > .logo {
-      grid-row: 1;
-      grid-column: 1;
-      align-self: center;
-      padding-left: 18px;
-    }
-
-    & > .header > .notifications {
-      grid-row: 1;
-      grid-column: 1;
-      justify-self: end;
-      align-self: center;
-      margin-right: var(--space-sm);
-    }
-
-    & > .header > .usermenu {
-      grid-row: 3;
-      grid-column: 1;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-      padding: 10px 12px 12px 18px;
-      border-top: 1px solid var(--color-border);
-    }
-
-    & > .header > .usermenu > .email {
-      flex-basis: 100%;
-      order: -1;
-    }
-
-    & > .header > .usermenu > form {
-      margin-left: auto;
-    }
-
-    & > .sidebar {
-      grid-column: 1;
-      border-right: 0;
-    }
-
-    & > .main {
-      grid-row: 1 / -1;
-      grid-column: 2;
-      border-left: 1px solid var(--color-border);
-    }
-
-    & > .userlist {
-      grid-row: 1 / -1;
-      grid-column: 3;
-    }
+  .channel-view > .header :is(a, button, summary, input, form, details) {
+    app-region: no-drag;
   }
 }

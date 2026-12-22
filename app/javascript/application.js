@@ -2,6 +2,9 @@
 import { Turbo } from "@hotwired/turbo-rails"
 import "controllers"
 
+const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+if (timeZone) document.cookie = `time_zone=${encodeURIComponent(timeZone)}; path=/; max-age=31536000; samesite=lax`
+
 const refresh = Turbo.StreamActions.refresh
 
 Turbo.StreamActions.refresh = function() {

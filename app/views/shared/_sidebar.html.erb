@@ -3,24 +3,23 @@
   <%= turbo_stream_from server %>
   <div class="servergroup" data-qa="server-group">
     <div class="servername">
-      <%= render "shared/connection_indicator", server: server %>
       <%= link_to server.address, server_path(server), class: "link", data: { qa: "server-link" } %>
+      <%= render "shared/connection_indicator", server: server %>
     </div>
 
-    <div class="dm-section" id="server_<%= server.id %>_dm_section">
-      <div class="section-label">DMs</div>
-      <ul class="dm-list" id="server_<%= server.id %>_dms">
-        <% server.conversations.open.order(last_message_at: :desc).each do |convo| %>
-          <%= render "shared/conversation_sidebar_item", conversation: convo %>
+    <div class="channels-section" id="server_<%= server.id %>_channels_section">
+      <ul class="channels" id="server_<%= server.id %>_channels">
+        <% server.channels.joined.each do |channel| %>
+          <%= render "shared/channel_sidebar_item", channel: channel %>
         <% end %>
       </ul>
     </div>
 
-    <div class="channels-section" id="server_<%= server.id %>_channels_section">
-      <div class="section-label">Channels</div>
-      <ul class="channels" id="server_<%= server.id %>_channels">
-        <% server.channels.joined.each do |channel| %>
-          <%= render "shared/channel_sidebar_item", channel: channel %>
+    <div class="dm-section" id="server_<%= server.id %>_dm_section">
+      <div class="section-label">Direct messages</div>
+      <ul class="dm-list" id="server_<%= server.id %>_dms">
+        <% server.conversations.open.order(last_message_at: :desc).each do |convo| %>
+          <%= render "shared/conversation_sidebar_item", conversation: convo %>
         <% end %>
       </ul>
     </div>

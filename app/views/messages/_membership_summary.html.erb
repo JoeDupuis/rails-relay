@@ -1,0 +1,5 @@
+<% first = messages.first %>
+<div class="message-item -membership -system <%= '-new-day' if new_day %>" id="<%= dom_id(first) %>"<% if new_day %> data-day="<%= day_label(first) %>"<% end %> title="<%= messages.map { |message| "#{message.sender} #{message.message_type == 'join' ? 'joined' : 'left'}" }.join(", ") %>">
+  <time class="timestamp -gutter" datetime="<%= first.created_at.iso8601 %>"><%= message_time(first) %></time>
+  <span class="content"><%= membership_summary(messages) %></span>
+</div>
