@@ -12,8 +12,9 @@
   }
 
   & > .content > .group > .grouptitle {
-    padding: 4px 12px;
-    font-size: var(--font-sm);
+    padding: 8px 18px 4px;
+    font-size: var(--font-xs);
+    font-weight: 600;
     color: var(--color-text-muted);
   }
 
@@ -52,15 +53,16 @@
 .user-item {
   & > .nick {
     display: block;
-    padding: 2px 12px;
+    margin: 0 8px;
+    padding: 4px 10px;
+    border-radius: 8px;
     font-size: var(--font-sm);
     color: inherit;
     text-decoration: none;
   }
 
   & > .nick:hover {
-    text-decoration: underline;
-    color: var(--color-primary);
+    background: var(--color-gray-200);
   }
 
   &.-op > .nick::before { content: "@"; color: var(--color-success); }

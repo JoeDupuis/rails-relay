@@ -4,11 +4,11 @@
 <div class="message-item -<%= message.message_type %> <%= '-continued' if continued %> <%= '-mine' if message.from_me?(current_nickname) %> <%= '-highlight' if message.highlight?(current_nickname) %>"
      id="<%= dom_id(message) %>">
   <% if event %>
-    <time class="timestamp" datetime="<%= message.created_at.iso8601 %>"><%= message.created_at.strftime("%H:%M") %></time>
+    <time class="timestamp" datetime="<%= message.created_at.iso8601 %>"><%= message_time(message) %></time>
     <span class="content"><%= format_message(message) %></span>
   <% else %>
     <% if continued %>
-      <time class="timestamp -gutter" datetime="<%= message.created_at.iso8601 %>"><%= message.created_at.strftime("%H:%M") %></time>
+      <time class="timestamp -gutter" datetime="<%= message.created_at.iso8601 %>"><%= message_time(message) %></time>
     <% else %>
       <span class="avatar" style="--avatar-hue: <%= avatar_hue(message.sender) %>" aria-hidden="true"><%= message.sender.to_s.delete_prefix("@").first.to_s.upcase %></span>
     <% end %>
@@ -16,7 +16,7 @@
       <% unless continued %>
         <div class="meta">
           <span class="sender"><%= link_to message.sender, server_conversations_path(message.server, target_nick: message.sender), data: { turbo_method: :post } %></span>
-          <time class="timestamp" datetime="<%= message.created_at.iso8601 %>"><%= message.created_at.strftime("%H:%M") %></time>
+          <time class="timestamp" datetime="<%= message.created_at.iso8601 %>"><%= message_time(message) %></time>
         </div>
       <% end %>
       <% if message.file.attached? %>

@@ -16,10 +16,14 @@ module MessagesHelper
     when "nick"
       "#{message.sender} is now known as #{message.content}"
     else
-      message.content
+      message.display_content
     end
 
     linkify(content)
+  end
+
+  def message_time(message)
+    message.playback_time || message.created_at.strftime("%H:%M")
   end
 
   def avatar_hue(nick)

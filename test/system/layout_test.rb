@@ -51,7 +51,7 @@ class LayoutTest < ApplicationSystemTestCase
     sign_in_as(@user)
     visit root_path
 
-    click_link "IRC Client"
+    click_link "Rails Relay"
     assert_current_path root_path
   end
 

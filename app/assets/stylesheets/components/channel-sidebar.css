@@ -6,9 +6,9 @@
   }
 
   & > .servergroup > .servername {
-    padding: var(--space-xs) var(--space-md);
+    padding: var(--space-md) var(--space-md) var(--space-xs) 18px;
     font-size: var(--font-sm);
-    font-weight: 600;
+    font-weight: 700;
     color: var(--color-text-muted);
     display: flex;
     align-items: center;
