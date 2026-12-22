@@ -10,6 +10,6 @@ export default class extends Controller {
   toggle() {
     const select = this.element.querySelector("select")
     const showPassword = select.value !== "none"
-    this.passwordFieldTarget.style.display = showPassword ? "block" : "none"
+    this.passwordFieldTarget.style.display = showPassword ? "" : "none"
   }
 }

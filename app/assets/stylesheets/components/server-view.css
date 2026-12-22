@@ -142,8 +142,10 @@
     }
 
     & > .name {
+      flex: 1;
+      min-width: 0;
       font-weight: 500;
-      min-width: 150px;
+      overflow-wrap: anywhere;
     }
 
     & > .auto-join-badge {
@@ -157,6 +159,7 @@
     }
 
     & > .users {
+      white-space: nowrap;
       color: var(--color-text-muted);
       font-size: var(--font-sm);
     }
@@ -208,12 +211,18 @@
     }
   }
 
-  & > .join > .form {
+  & .join > .form {
     display: flex;
     gap: 8px;
+    max-width: 360px;
 
     & > .field {
-      width: 200px;
+      flex: 1;
+      min-width: 0;
+      padding: var(--space-sm);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font: inherit;
     }
   }
 }
