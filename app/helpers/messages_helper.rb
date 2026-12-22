@@ -24,7 +24,7 @@ module MessagesHelper
   end
 
   def message_time(message)
-    message.playback_time || message.local_time.strftime("%H:%M")
+    message.local_time.strftime("%H:%M")
   end
 
   def day_label(message)
