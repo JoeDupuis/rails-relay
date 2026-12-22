@@ -80,9 +80,7 @@ class SidebarLiveUpdateTest < ApplicationSystemTestCase
       }
     })
 
-    within ".channels-section" do
-      assert_no_selector ".channel-item", text: "#test-#{@test_id}", wait: 5
-    end
+    assert_no_selector ".channel-item", text: "#test-#{@test_id}", wait: 5
   end
 
   test "unread count updates in sidebar" do
