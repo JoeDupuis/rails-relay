@@ -1,2 +1,4 @@
-<%= render partial: "messages/message", collection: messages %>
+<% messages.each_with_index do |message, index| %>
+  <%= render "messages/message", message: message, previous: index.zero? ? nil : messages[index - 1] %>
+<% end %>
 <template data-history-meta data-has-more="<%= has_more %>" data-oldest-id="<%= oldest_id %>"></template>

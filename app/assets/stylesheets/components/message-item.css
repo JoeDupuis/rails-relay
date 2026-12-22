@@ -1,22 +1,63 @@
 .message-item {
-  --avatar-size: 0;
-  --gap: 8px;
-  --timestamp-width: 48px;
+  --avatar-size: 36px;
+  --gutter: 12px;
 
   display: flex;
-  gap: var(--gap);
-  padding: 2px 0;
+  gap: var(--gutter);
+  padding: 2px 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-lg);
+  line-height: 1.5;
 
-  & > .timestamp {
-    width: var(--timestamp-width);
-    flex-shrink: 0;
-    color: var(--color-text-muted);
-    font-size: var(--font-sm);
+  &:not(.-continued):not(:first-child) {
+    margin-top: 12px;
   }
 
-  & > .sender {
-    font-weight: 600;
+  &:hover {
+    background: var(--color-surface-raised);
+  }
+
+  & > .avatar {
+    width: var(--avatar-size);
+    height: var(--avatar-size);
     flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background: hsl(var(--avatar-hue, 210) 45% 52%);
+    color: white;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  & > .timestamp.-gutter {
+    width: var(--avatar-size);
+    flex-shrink: 0;
+    font-size: var(--font-xs);
+    color: var(--color-text-muted);
+    text-align: center;
+    line-height: 1.9;
+    visibility: hidden;
+  }
+
+  &:hover > .timestamp.-gutter {
+    visibility: visible;
+  }
+
+  & > .body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  & > .body > .meta {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  & > .body > .meta > .sender {
+    font-weight: 700;
 
     & > a {
       color: inherit;
@@ -29,8 +70,12 @@
     }
   }
 
-  & > .content {
-    flex: 1;
+  & > .body > .meta > .timestamp {
+    font-size: var(--font-xs);
+    color: var(--color-text-muted);
+  }
+
+  & .content {
     word-break: break-word;
 
     & a {
@@ -43,16 +88,12 @@
     }
   }
 
-  &.-action {
+  &.-action > .body > .content {
     font-style: italic;
-
-    & > .sender::before { content: "* "; }
   }
 
-  &.-notice {
+  &.-notice > .body > .content {
     color: var(--color-text-muted);
-
-    & > .sender::before { content: "[notice] "; }
   }
 
   &.-join,
@@ -63,22 +104,35 @@
   &.-topic {
     color: var(--color-text-muted);
     font-size: var(--font-sm);
+    padding-top: 0;
+    padding-bottom: 0;
 
-    & > .sender { font-weight: normal; }
+    & > .timestamp {
+      width: var(--avatar-size);
+      flex-shrink: 0;
+      font-size: var(--font-xs);
+      text-align: center;
+      visibility: hidden;
+    }
+
+    &:hover > .timestamp {
+      visibility: visible;
+    }
   }
 
-  &.-join > .content::before { content: "→ "; }
-  &.-part > .content::before { content: "← "; }
-  &.-quit > .content::before { content: "← "; }
+  &:is(.-join, .-part, .-quit, .-kick, .-nick, .-topic):not(:first-child) {
+    margin-top: 6px;
+  }
 
-  &.-mine {
-    & > .sender { color: var(--color-primary); }
+  &:is(.-join, .-part, .-quit, .-kick, .-nick, .-topic) + &:is(.-join, .-part, .-quit, .-kick, .-nick, .-topic) {
+    margin-top: 0;
+  }
+
+  &.-mine > .body > .meta > .sender {
+    color: var(--color-primary);
   }
 
   &.-highlight {
-    background: var(--color-surface-raised);
-    padding: 4px;
-    margin: -4px;
-    border-radius: var(--radius-sm);
+    background: var(--color-highlight, #fff6d6);
   }
 }

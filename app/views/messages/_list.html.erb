@@ -1,5 +1,10 @@
 <% first_unread = last_read_message_id && messages.find { |message| message.id > last_read_message_id } %>
+<% previous = nil %>
 <% messages.each do |message| %>
-  <%= render "messages/unread_divider" if message == first_unread %>
-  <%= render "messages/message", message: message %>
+  <% if message == first_unread %>
+    <%= render "messages/unread_divider" %>
+    <% previous = nil %>
+  <% end %>
+  <%= render "messages/message", message: message, previous: previous %>
+  <% previous = message %>
 <% end %>

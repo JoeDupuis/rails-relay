@@ -213,6 +213,20 @@ class ChannelsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".message-item .timestamp"
   end
 
+  test "GET /channels/:id groups consecutive messages from the same sender" do
+    server = create_server
+    channel = create_channel(server)
+    Message.create!(server: server, channel: channel, sender: "alice", message_type: "privmsg", content: "first line", created_at: 2.minutes.ago)
+    Message.create!(server: server, channel: channel, sender: "alice", message_type: "privmsg", content: "second line", created_at: 1.minute.ago)
+    Message.create!(server: server, channel: channel, sender: "bob", message_type: "privmsg", content: "reply")
+
+    get channel_path(channel)
+    assert_response :ok
+    assert_select ".message-item .avatar", count: 2
+    assert_select ".message-item.-continued", count: 1
+    assert_select ".message-item.-continued .sender", count: 0
+  end
+
   test "GET /channels/:id marks channel as read" do
     server = create_server
     channel = create_channel(server)

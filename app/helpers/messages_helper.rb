@@ -22,6 +22,10 @@ module MessagesHelper
     linkify(content)
   end
 
+  def avatar_hue(nick)
+    Zlib.crc32(nick.to_s.downcase) % 360
+  end
+
   def current_nickname
     @channel&.server&.nickname
   end
