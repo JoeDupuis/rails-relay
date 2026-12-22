@@ -122,4 +122,13 @@
       display: none;
     }
   }
+
+  @media (max-width: 479px) {
+    gap: var(--space-sm);
+    padding: 0 var(--space-sm);
+
+    & > .logo {
+      display: none;
+    }
+  }
 }
