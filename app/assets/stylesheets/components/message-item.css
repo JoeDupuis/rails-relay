@@ -13,6 +13,11 @@
     margin-top: 12px;
   }
 
+  &.-continued {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
   &:hover {
     background: var(--color-surface-raised);
   }
