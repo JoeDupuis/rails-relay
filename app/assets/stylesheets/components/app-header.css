@@ -9,6 +9,7 @@
 
   & > .logo {
     font-weight: 600;
+    white-space: nowrap;
     color: var(--color-text);
     text-decoration: none;
   }
@@ -66,6 +67,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-sm);
+    min-width: 0;
     font-size: var(--font-sm);
     color: var(--color-text-muted);
   }
@@ -80,6 +82,12 @@
     font-size: var(--font-sm);
   }
 
+  & > .usermenu > .email {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   & > .usermenu > .tokens {
     color: var(--color-text-muted);
     text-decoration: none;
@@ -92,6 +100,12 @@
   @media (max-width: 1023px) {
     & > .hamburger {
       display: block;
+    }
+  }
+
+  @media (max-width: 767px) {
+    & > .usermenu > .email {
+      display: none;
     }
   }
 }

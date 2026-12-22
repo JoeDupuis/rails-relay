@@ -1,7 +1,7 @@
 .app-layout {
   display: grid;
   grid-template-rows: var(--header-height) 1fr;
-  grid-template-columns: var(--sidebar-width) 1fr var(--userlist-width);
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--userlist-width);
   height: 100vh;
   height: var(--app-height, 100dvh);
   background: var(--color-background);
@@ -33,12 +33,12 @@
   }
 
   &.-no-userlist {
-    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   }
 
   @media (max-width: 1023px) {
     &, &.-no-userlist {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     & > .sidebar {
