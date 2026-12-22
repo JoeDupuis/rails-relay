@@ -5,14 +5,14 @@
       <% channels.each do |channel| %>
         <li class="row<%= ' -not-joined' unless channel.joined %>">
           <%= link_to channel.name, channel_path(channel), class: "name" %>
-          <% if channel.auto_join %>
-            <span class="auto-join-badge">auto</span>
-          <% end %>
           <% if channel.joined %>
             <span class="users"><%= channel.channel_users.size %> users</span>
             <span class="actions">
               <%= form_with model: channel, class: "inline-form auto-join-form" do |f| %>
-                <%= f.check_box :auto_join, onchange: "this.form.requestSubmit()" %>
+                <label class="auto-join">
+                  <%= f.check_box :auto_join, onchange: "this.form.requestSubmit()" %>
+                  Auto-join
+                </label>
               <% end %>
               <%= link_to "View", channel_path(channel), class: "link" %>
               <%= button_to "Leave", channel_path(channel), method: :delete, class: "link -danger" %>
@@ -21,7 +21,10 @@
             <span class="status">(not joined)</span>
             <span class="actions">
               <%= form_with model: channel, class: "inline-form auto-join-form" do |f| %>
-                <%= f.check_box :auto_join, onchange: "this.form.requestSubmit()" %>
+                <label class="auto-join">
+                  <%= f.check_box :auto_join, onchange: "this.form.requestSubmit()" %>
+                  Auto-join
+                </label>
               <% end %>
               <%= form_with url: server_channels_path(server), class: "inline-form" do |f| %>
                 <%= f.hidden_field :name, name: "channel[name]", value: channel.name %>

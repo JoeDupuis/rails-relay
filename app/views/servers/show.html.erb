@@ -2,11 +2,14 @@
 <div class="server-view">
   <header class="header">
     <div class="info">
-      <h1 class="address"><%= @server.address %>:<%= @server.port %></h1>
-      <% if @server.ssl %>
-        <span class="badge">SSL</span>
-      <% end %>
-      <p class="nickname" id="<%= dom_id(@server, :nickname) %>">as <strong><%= @server.nickname %></strong></p>
+      <h1 class="address"><%= @server.address %></h1>
+      <p class="meta">
+        <span class="nickname" id="<%= dom_id(@server, :nickname) %>">as <strong><%= @server.nickname %></strong></span>
+        <span>port <%= @server.port %></span>
+        <% if @server.ssl %>
+          <span class="badge">SSL</span>
+        <% end %>
+      </p>
     </div>
     <%= render "servers/status", server: @server %>
   </header>
