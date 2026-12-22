@@ -1,10 +1,16 @@
 <% first_unread = last_read_message_id && messages.find { |message| message.id > last_read_message_id } %>
 <% previous = nil %>
-<% messages.each do |message| %>
-  <% if message == first_unread %>
+<% day_previous = nil %>
+<% messages.slice_when { |a, b| !(a.membership? && b.membership?) || b == first_unread }.each do |run| %>
+  <% if run.first == first_unread %>
     <%= render "messages/unread_divider" %>
     <% previous = nil %>
   <% end %>
-  <%= render "messages/message", message: message, previous: previous %>
-  <% previous = message %>
+  <% if run.size > 1 %>
+    <%= render "messages/membership_summary", messages: run, new_day: run.first.starts_new_day?(day_previous) %>
+  <% else %>
+    <%= render "messages/message", message: run.first, previous: previous, day_previous: day_previous %>
+  <% end %>
+  <% previous = run.last %>
+  <% day_previous = run.last %>
 <% end %>

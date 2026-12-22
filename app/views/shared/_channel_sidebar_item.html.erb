@@ -1,7 +1,10 @@
 <li id="channel_<%= channel.id %>_sidebar" class="channel-item <%= '-unread' if channel.unread? %> <%= '-active' if current_channel == channel %>" data-qa="channel-item">
-  <%= link_to channel_path(channel), class: "link", data: { qa: "channel-link" } do %>
-    <%= channel.name %>
-    <% if channel.unread_count > 0 %>
+  <%= link_to channel_path(channel), class: "link", data: { qa: "channel-link", sidebar_search_target: "item" } do %>
+    <span class="label"><span class="glyph"><%= channel.name.first %></span><%= channel.name[1..] %></span>
+    <% mentions = channel.unread_mentions_count %>
+    <% if mentions > 0 %>
+      <span class="badge -mention" title="<%= pluralize(mentions, "mention") %>">@<%= mentions %></span>
+    <% elsif channel.unread_count > 0 %>
       <span class="badge"><%= channel.unread_count %></span>
     <% end %>
   <% end %>

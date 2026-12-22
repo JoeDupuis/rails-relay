@@ -30,14 +30,17 @@ class MobileUserlistDrawerTest < ApplicationSystemTestCase
     assert userlist_left >= viewport_width, "Userlist should be positioned off-screen on mobile"
   end
 
-  test "toggle button hidden on desktop" do
+  test "member list starts closed on desktop and opens from the header" do
     _server, channel = create_server_with_channel_and_users
     page.driver.browser.resize(width: 1200, height: 800)
     sign_in_as(@user)
     visit channel_path(channel)
 
-    assert_selector ".userlist-toggle", visible: :hidden
-    assert_selector ".userlist", visible: true
+    assert_selector ".userlist-toggle", visible: true
+    assert_no_selector ".userlist.-open"
+
+    find(".userlist-toggle").click
+    assert_selector ".userlist.-open"
   end
 
   test "open drawer" do

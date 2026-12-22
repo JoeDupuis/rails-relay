@@ -12,6 +12,8 @@ class Message < ApplicationRecord
 
   MAX_FILE_SIZE = 100.megabytes
   GROUP_WINDOW = 5.minutes
+  CHAT_TYPES = %w[privmsg action notice].freeze
+  MEMBERSHIP_TYPES = %w[join part quit].freeze
   PLAYBACK_STAMP = /\A\[(\d{1,2}:\d{2})(?::\d{2})?\]\s+/
 
   def self.create_outgoing!(server:, parts:, target:, message_type:)
@@ -47,8 +49,25 @@ class Message < ApplicationRecord
     content.to_s.sub(PLAYBACK_STAMP, "")
   end
 
+  def local_time
+    created_at.in_time_zone(server&.user&.zone || Time.zone)
+  end
+
+  def starts_new_day?(previous)
+    previous.nil? || previous.local_time.to_date != local_time.to_date
+  end
+
+  def membership?
+    MEMBERSHIP_TYPES.include?(message_type)
+  end
+
+  def system?
+    !CHAT_TYPES.include?(message_type) || sender.to_s.start_with?("*")
+  end
+
   def continues?(previous)
     return false unless previous
+    return false if starts_new_day?(previous)
     return false unless message_type == "privmsg" && previous.message_type == "privmsg"
     return false unless sender.casecmp?(previous.sender)
 

@@ -1,10 +1,11 @@
 <% previous = local_assigns[:previous] %>
 <% continued = message.continues?(previous) %>
-<% event = !%w[privmsg action notice].include?(message.message_type) %>
-<div class="message-item -<%= message.message_type %> <%= '-continued' if continued %> <%= '-mine' if message.from_me?(current_nickname) %> <%= '-highlight' if message.highlight?(current_nickname) %>"
-     id="<%= dom_id(message) %>">
-  <% if event %>
-    <time class="timestamp" datetime="<%= message.created_at.iso8601 %>"><%= message_time(message) %></time>
+<% new_day = message.starts_new_day?(local_assigns.fetch(:day_previous, previous)) && !local_assigns[:skip_day] %>
+<% system = message.system? %>
+<div class="message-item -<%= message.message_type %> <%= '-system' if system %> <%= '-continued' if continued %> <%= '-new-day' if new_day %> <%= '-mine' if message.from_me?(message.server.nickname) %> <%= '-highlight' if message.highlight?(message.server.nickname) %>"
+     id="<%= dom_id(message) %>"<% if new_day %> data-day="<%= day_label(message) %>"<% end %>>
+  <% if system %>
+    <time class="timestamp -gutter" datetime="<%= message.created_at.iso8601 %>"><%= message_time(message) %></time>
     <span class="content"><%= format_message(message) %></span>
   <% else %>
     <% if continued %>

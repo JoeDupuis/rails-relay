@@ -5,7 +5,7 @@ class ChannelsController < ApplicationController
   def show
     @last_read_message_id = @channel.last_read_message_id
     @channel.mark_as_read!
-    @messages = @channel.messages.order(created_at: :desc).limit(50).reverse
+    @messages = @channel.messages.includes(server: :user).order(created_at: :desc, id: :desc).limit(50).reverse
     @has_more = @messages.size == 50
     @oldest_id = @messages.first&.id
   end

@@ -1,2 +1,2 @@
 <span id="server_<%= server.id %>_indicator"
-      class="connection-indicator <%= server.connected? ? '-connected' : '-disconnected' %>"></span>
+      class="connection-indicator <%= server.connected? ? '-connected' : '-disconnected' %>"><span class="dot"></span><span class="label"><%= server.connected? ? "connected" : "offline" %></span></span>

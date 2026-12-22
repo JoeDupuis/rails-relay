@@ -1,31 +1,37 @@
 <% is_channel = messageable.is_a?(Channel) %>
 <header class="header" id="<%= dom_id(messageable, :header) %>">
-  <span class="name"><%= messageable.display_name %></span>
-  <% if is_channel && messageable.auto_join %>
-    <span class="auto-join-badge">auto</span>
-  <% end %>
-  <% if is_channel %>
-    <%= form_with model: messageable, class: "auto-join-form" do |f| %>
-      <label class="auto-join-toggle">
-        <%= f.check_box :auto_join, onchange: "this.form.requestSubmit()" %>
-        <span>Auto-join</span>
-      </label>
-    <% end %>
-  <% end %>
+  <h1 class="name">
+    <% if is_channel %><span class="glyph"><%= messageable.name.first %></span><%= messageable.name[1..] %><% else %><%= messageable.display_name %><% end %>
+  </h1>
   <span class="topic"><%= messageable.subtitle %></span>
   <% if is_channel %>
-    <% if messageable.joined %>
-      <%= button_to "Leave", channel_path(messageable), method: :delete, class: "leave", data: { turbo_confirm: "Leave #{messageable.name}?" } %>
-    <% else %>
+    <% unless messageable.joined %>
       <%= form_with url: server_channels_path(messageable.server), class: "join-form" do |f| %>
         <%= f.hidden_field :name, name: "channel[name]", value: messageable.name %>
         <%= f.submit "Join", class: "join" %>
       <% end %>
     <% end %>
 
-    <button class="userlist-toggle" data-action="userlist-drawer#open" aria-label="Show user list">
-      <span class="icon">&#128101;</span>
+    <button class="userlist-toggle" data-action="userlist-drawer#toggle" aria-label="Show members" title="Members">
+      <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>
       <span class="count" id="channel_<%= messageable.id %>_user_count"><%= messageable.channel_users.size %></span>
     </button>
+
+    <details class="menu" data-controller="menu" data-action="toggle->menu#toggle" data-qa="channel-menu">
+      <summary class="trigger" aria-label="Channel options">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      </summary>
+      <div class="panel">
+        <%= form_with model: messageable, class: "auto-join-form item" do |f| %>
+          <label class="auto-join-toggle">
+            <%= f.check_box :auto_join, onchange: "this.form.requestSubmit()" %>
+            <span>Auto-join on connect</span>
+          </label>
+        <% end %>
+        <% if messageable.joined %>
+          <%= button_to "Leave", channel_path(messageable), method: :delete, class: "item -danger leave", form_class: "itemform", data: { turbo_confirm: "Leave #{messageable.name}?" } %>
+        <% end %>
+      </div>
+    </details>
   <% end %>
 </header>

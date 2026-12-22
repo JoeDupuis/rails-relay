@@ -128,6 +128,7 @@ class CloseDmTest < ApplicationSystemTestCase
     visit channel_path(channel)
     assert_no_selector ".channel-sidebar .dm-item", text: "bob"
 
+    find(".userlist-toggle").click
     within ".user-list" do
       click_link "bob"
     end

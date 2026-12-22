@@ -1,14 +1,20 @@
 .connection-indicator {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-full);
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 
-  &.-connected {
-    background: var(--color-success);
+  & > .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--color-gray-400);
   }
 
-  &.-disconnected {
-    background: var(--color-gray-400);
+  &.-connected > .dot {
+    background: #22a05b;
+  }
+
+  & > .label {
+    display: none;
   }
 }

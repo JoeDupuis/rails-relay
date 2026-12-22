@@ -1,22 +1,35 @@
 .channel-sidebar {
-  padding: var(--space-sm) 0;
+  font-size: 14px;
+
+  & > .sidebar-top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 12px 12px 4px;
+    background: var(--color-chrome);
+  }
 
   & > .servergroup {
-    margin-bottom: var(--space-sm);
+    padding: 0 8px;
   }
 
   & > .servergroup > .servername {
-    padding: var(--space-md) var(--space-md) var(--space-xs) 18px;
-    font-size: var(--font-sm);
-    font-weight: 700;
-    color: var(--color-text-muted);
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-sm);
+    padding: 12px 10px 6px;
+    font-size: var(--font-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
   }
 
   & > .servergroup > .servername > .link {
-    color: var(--color-text-muted);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: inherit;
     text-decoration: none;
   }
 
@@ -24,14 +37,27 @@
     color: var(--color-primary);
   }
 
+  & > .servergroup > .servername > .connection-indicator {
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+
+  & > .servergroup > .servername > .connection-indicator > .label {
+    display: inline;
+  }
+
+  & > .servergroup .section-label {
+    padding: 10px 10px 6px;
+  }
+
   & > .servergroup > .dm-section {
-    &:has(.dm-list:empty) {
+    &:not(:has(.dm-list > li)) {
       display: none;
     }
   }
 
   & > .servergroup > .channels-section {
-    &:has(.channels:empty) {
+    &:not(:has(.channels > li)) {
       display: none;
     }
   }
@@ -41,5 +67,118 @@
     list-style: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  & > .sidebar-footer {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 52px;
+    padding: 0 8px 0 16px;
+    border-top: 1px solid var(--color-chrome-border);
+    background: var(--color-chrome);
+  }
+
+  & > .sidebar-footer > .avatar {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background: hsl(var(--avatar-hue, 250) 42% 48%);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  & > .sidebar-footer > .nick {
+    flex: 1;
+    min-width: 0;
+    margin-left: 4px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & > .sidebar-footer > .bell {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    color: var(--color-text-muted);
+  }
+
+  & > .sidebar-footer > .bell:hover {
+    background: var(--color-chrome-hover);
+    color: var(--color-text);
+  }
+
+  & > .sidebar-footer > .bell > .badge {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: var(--radius-full);
+    background: var(--color-danger);
+    color: white;
+    font-size: 10px;
+    line-height: 16px;
+    text-align: center;
+  }
+
+  & > .sidebar-footer > .bell > .badge.-hidden {
+    display: none;
+  }
+}
+
+.sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--color-chrome-hover);
+  color: var(--color-text-muted);
+  font-size: 13px;
+
+  &:focus-within {
+    background: var(--color-surface);
+    box-shadow: 0 0 0 2px var(--color-primary);
+  }
+
+  & > .query {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    outline: none;
+    font-size: 13px;
+  }
+
+  & > .query::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  & > .shortcut {
+    font-family: inherit;
+    font-size: 11px;
+    color: var(--color-text-muted);
   }
 }

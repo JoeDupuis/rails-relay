@@ -61,6 +61,7 @@ class UnifiedViewTest < ApplicationSystemTestCase
     assert_selector ".header .topic", text: "Ruby discussion"
     assert_selector ".message-input .field"
     assert_selector ".userlist-toggle", visible: :all
+    find("[data-qa='channel-menu'] summary").click
     assert_selector ".auto-join-form"
     assert_selector "button", text: "Leave"
   end

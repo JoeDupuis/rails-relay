@@ -1,16 +1,52 @@
 .dm-item {
   display: flex;
   align-items: center;
+  position: relative;
 
-  & > .presence-indicator {
-    width: 8px;
-    height: 8px;
-    border-radius: var(--radius-full);
-    margin-left: var(--space-md);
+  & > .link {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  & > .link:hover {
+    background: var(--color-chrome-hover);
+  }
+
+  & > .link > .avatar {
+    position: relative;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background: hsl(var(--avatar-hue, 210) 42% 48%);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  & > .link > .avatar > .presence-indicator {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 9px;
+    height: 9px;
+    box-sizing: border-box;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-chrome);
 
     &.-online {
-      background: var(--color-success);
+      background: #22a05b;
     }
 
     &.-offline {
@@ -18,45 +54,39 @@
     }
   }
 
-  & > .link {
-    display: flex;
-    align-items: center;
+  & > .link > .label {
     flex: 1;
-    min-height: 32px;
-    margin: 1px var(--space-sm) 1px 0;
-    padding: 0 10px 0 var(--space-sm);
-    border-radius: 8px;
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  & > .link:hover {
-    background: var(--color-gray-200);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   & > .link > .badge {
-    margin-left: auto;
-    background: var(--color-primary);
-    color: white;
-    font-size: var(--font-sm);
-    padding: 0 var(--space-sm);
+    width: 8px;
+    height: 8px;
     border-radius: var(--radius-full);
-    min-width: 20px;
-    text-align: center;
+    background: var(--color-primary);
+    font-size: 0;
   }
 
   &.-unread > .link {
+    color: var(--color-text);
     font-weight: 600;
   }
 
   &.-active > .link {
     background: var(--color-primary);
     color: white;
+    font-weight: 600;
   }
 
   &.-active > .link > .badge {
     background: white;
-    color: var(--color-primary);
+  }
+
+  &.-active > .link > .avatar > .presence-indicator {
+    border-color: var(--color-primary);
   }
 
   & > form {
@@ -64,6 +94,10 @@
   }
 
   & > form > .close-btn {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
     opacity: 0;
     background: none;
     border: none;

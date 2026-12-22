@@ -1,0 +1,18 @@
+<% nickname = current_user_servers.first&.nickname || Current.user.email_address.split("@").first %>
+<div class="sidebar-footer">
+  <span class="avatar" style="--avatar-hue: <%= avatar_hue(nickname) %>" aria-hidden="true"><%= nickname.first.upcase %></span>
+  <span class="nick"><%= nickname %></span>
+  <%= render "shared/notifications_bell" %>
+  <details class="menu" data-controller="menu" data-action="toggle->menu#toggle">
+    <summary class="trigger" aria-label="Settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </summary>
+    <div class="panel -up">
+      <span class="label email" data-qa="user-email"><%= Current.user.email_address %></span>
+      <%= link_to "Servers", root_path, class: "item", data: { qa: "servers-link" } %>
+      <%= link_to "Notifications", notifications_path, class: "item" %>
+      <%= link_to "MCP tokens", api_tokens_path, class: "item", data: { qa: "api-tokens-link" } %>
+      <%= button_to "Sign out", session_path, method: :delete, class: "item -danger", form_class: "itemform", data: { qa: "signout" } %>
+    </div>
+  </details>
+</div>

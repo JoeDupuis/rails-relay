@@ -63,7 +63,7 @@ class MobileLayoutTest < ApplicationSystemTestCase
     sidebar_width = page.evaluate_script("document.querySelector('.sidebar').getBoundingClientRect().width")
     main_left = page.evaluate_script("document.querySelector('.main').getBoundingClientRect().left")
 
-    assert_in_delta 240, sidebar_width, 10, "Sidebar should be ~240px wide"
+    assert_in_delta 268, sidebar_width, 10, "Sidebar should be ~268px wide"
     assert main_left >= 200, "Main content should be positioned after sidebar (got left: #{main_left}px)"
   end
 

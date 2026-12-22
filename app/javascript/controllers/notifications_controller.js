@@ -40,12 +40,11 @@ export default class extends Controller {
   }
 
   updateBadge() {
-    if (!this.hasBadgeTarget) return
-
-    const badge = this.badgeTarget
-    const count = parseInt(badge.textContent || "0") + 1
-    badge.textContent = count
-    badge.classList.remove("-hidden")
+    this.badgeTargets.forEach((badge) => {
+      const count = parseInt(badge.textContent || "0") + 1
+      badge.textContent = count
+      badge.classList.remove("-hidden")
+    })
   }
 
   showBrowserNotification(data) {

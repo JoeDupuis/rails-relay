@@ -1,7 +1,7 @@
 <li id="conversation_<%= conversation.id %>_sidebar" class="dm-item <%= '-unread' if conversation.unread? %> <%= '-active' if current_conversation == conversation %>" data-qa="dm-item">
-  <span class="presence-indicator <%= conversation.online? ? '-online' : '-offline' %>" data-qa="presence-indicator"></span>
-  <%= link_to conversation_path(conversation), class: "link", data: { qa: "dm-link" } do %>
-    <%= conversation.target_nick %>
+  <%= link_to conversation_path(conversation), class: "link", data: { qa: "dm-link", sidebar_search_target: "item" } do %>
+    <span class="avatar" style="--avatar-hue: <%= avatar_hue(conversation.target_nick) %>" aria-hidden="true"><%= conversation.target_nick.delete_prefix("*").first.to_s.upcase.presence || "*" %><span class="presence-indicator <%= conversation.online? ? '-online' : '-offline' %>" data-qa="presence-indicator"></span></span>
+    <span class="label"><%= conversation.target_nick %></span>
     <% if conversation.unread_count > 0 %>
       <span class="badge"><%= conversation.unread_count %></span>
     <% end %>

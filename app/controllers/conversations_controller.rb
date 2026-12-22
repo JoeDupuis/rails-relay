@@ -6,7 +6,7 @@ class ConversationsController < ApplicationController
     @last_read_message_id = @conversation.last_read_message_id
     @conversation.mark_as_read!
     @server = @conversation.server
-    @messages = @conversation.messages.order(created_at: :desc).limit(50).reverse
+    @messages = @conversation.messages.includes(server: :user).order(created_at: :desc, id: :desc).limit(50).reverse
     @has_more = @messages.size == 50
     @oldest_id = @messages.first&.id
   end

@@ -98,7 +98,7 @@ class PmFlowTest < ActionDispatch::IntegrationTest
 
     get servers_path
     assert_response :ok
-    assert_match "DMs", response.body
+    assert_match "Direct messages", response.body
     assert_match "alice", response.body
   end
 
