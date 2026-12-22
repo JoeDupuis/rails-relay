@@ -81,4 +81,66 @@
       width: 100%;
     }
   }
+
+  @media (min-width: 1024px) {
+    grid-template-rows: var(--header-height) minmax(0, 1fr) auto;
+
+    & > .header {
+      display: contents;
+    }
+
+    & > .header > .hamburger,
+    & > .header > .spacer {
+      display: none;
+    }
+
+    & > .header > .logo {
+      grid-row: 1;
+      grid-column: 1;
+      align-self: center;
+      padding-left: 18px;
+    }
+
+    & > .header > .notifications {
+      grid-row: 1;
+      grid-column: 1;
+      justify-self: end;
+      align-self: center;
+      margin-right: var(--space-sm);
+    }
+
+    & > .header > .usermenu {
+      grid-row: 3;
+      grid-column: 1;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      padding: 10px 12px 12px 18px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    & > .header > .usermenu > .email {
+      flex-basis: 100%;
+      order: -1;
+    }
+
+    & > .header > .usermenu > form {
+      margin-left: auto;
+    }
+
+    & > .sidebar {
+      grid-column: 1;
+      border-right: 0;
+    }
+
+    & > .main {
+      grid-row: 1 / -1;
+      grid-column: 2;
+      border-left: 1px solid var(--color-border);
+    }
+
+    & > .userlist {
+      grid-row: 1 / -1;
+      grid-column: 3;
+    }
+  }
 }
