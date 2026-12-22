@@ -10,6 +10,6 @@
   &::before {
     content: "";
     flex: 1;
-    border-top: 1px solid #f2c4c1;
+    border-top: 1px solid #ec9a94;
   }
 }
