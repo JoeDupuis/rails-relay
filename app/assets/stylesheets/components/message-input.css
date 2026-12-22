@@ -1,15 +1,26 @@
 .message-input {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--color-gray-400);
+  border-radius: 12px;
+  background: var(--color-surface);
+
+  &:focus-within {
+    border-color: var(--color-primary);
+  }
 
   & > .field {
     flex: 1;
-    padding: 8px 12px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    min-height: 34px;
+    box-sizing: border-box;
+    padding: 6px 4px;
+    border: 0;
     font-size: var(--font-base);
     font-family: inherit;
+    line-height: 1.4;
+    background: transparent;
     field-sizing: content;
     resize: none;
     max-height: 8em;
@@ -18,22 +29,24 @@
 
   & > .field:focus {
     outline: none;
-    border-color: var(--color-primary);
   }
 
   & > .upload {
+    order: -1;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 12px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: 8px;
+    color: var(--color-text-muted);
     cursor: pointer;
-    font-size: var(--font-lg);
   }
 
   & > .upload:hover {
-    background: var(--color-bg-hover);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
   }
 
   &[aria-busy] > .upload {
@@ -42,11 +55,14 @@
   }
 
   & > .submit {
-    padding: 8px 16px;
+    height: 34px;
+    padding: 0 14px;
     background: var(--color-primary);
     color: white;
+    font: inherit;
+    font-weight: 600;
     border: none;
-    border-radius: var(--radius-md);
+    border-radius: 8px;
     cursor: pointer;
   }
 
@@ -57,7 +73,7 @@
 
   & > .disabled {
     color: var(--color-text-muted);
-    padding: 8px 0;
+    padding: 6px 8px;
   }
 }
 

@@ -2,20 +2,24 @@
   & > .link {
     display: flex;
     align-items: center;
-    padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-lg);
+    min-height: 32px;
+    margin: 1px var(--space-sm);
+    padding: 0 10px;
+    border-radius: 8px;
     color: var(--color-text);
     text-decoration: none;
   }
 
   & > .link:hover {
-    background: var(--color-surface-raised);
+    background: var(--color-gray-200);
   }
 
   & > .link > .badge {
     margin-left: auto;
-    background: var(--color-primary);
-    color: white;
-    font-size: var(--font-sm);
+    background: var(--color-gray-300);
+    color: var(--color-gray-800);
+    font-size: var(--font-xs);
+    line-height: 20px;
     padding: 0 var(--space-sm);
     border-radius: var(--radius-full);
     min-width: 20px;
@@ -29,6 +33,7 @@
   &.-active > .link {
     background: var(--color-primary);
     color: white;
+    font-weight: 600;
   }
 
   &.-active > .link > .badge {

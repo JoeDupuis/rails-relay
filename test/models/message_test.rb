@@ -269,4 +269,24 @@ class MessageTest < ActiveSupport::TestCase
 
     assert_requested(stub)
   end
+
+  test "continues a message from the same sender within five minutes" do
+    server = @user.servers.create!(address: "irc.example.com", nickname: "testnick")
+    channel = Channel.create!(server: server, name: "#ruby")
+    first = Message.create!(server: server, channel: channel, sender: "alice", message_type: "privmsg", content: "one", created_at: 3.minutes.ago)
+    second = Message.new(server: server, channel: channel, sender: "Alice", message_type: "privmsg", content: "two", created_at: Time.current)
+
+    assert second.continues?(first)
+  end
+
+  test "starts a new group after a pause, another sender or a non chat message" do
+    server = @user.servers.create!(address: "irc.example.com", nickname: "testnick")
+    channel = Channel.create!(server: server, name: "#ruby")
+    first = Message.create!(server: server, channel: channel, sender: "alice", message_type: "privmsg", content: "one", created_at: 10.minutes.ago)
+
+    assert_not Message.new(sender: "alice", message_type: "privmsg", created_at: Time.current).continues?(first)
+    assert_not Message.new(sender: "bob", message_type: "privmsg", created_at: first.created_at + 1.minute).continues?(first)
+    assert_not Message.new(sender: "alice", message_type: "action", created_at: first.created_at + 1.minute).continues?(first)
+    assert_not Message.new(sender: "alice", message_type: "privmsg").continues?(nil)
+  end
 end

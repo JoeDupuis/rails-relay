@@ -11,6 +11,7 @@ class Message < ApplicationRecord
   after_create_commit :set_content_from_file, :broadcast_message, :broadcast_sidebar_update, :send_file_to_irc
 
   MAX_FILE_SIZE = 100.megabytes
+  GROUP_WINDOW = 5.minutes
 
   def self.create_outgoing!(server:, parts:, target:, message_type:)
     parts.map do |part|
@@ -37,6 +38,14 @@ class Message < ApplicationRecord
     content.present? && content.match?(/\b#{Regexp.escape(current_nickname)}\b/i)
   end
 
+  def continues?(previous)
+    return false unless previous
+    return false unless message_type == "privmsg" && previous.message_type == "privmsg"
+    return false unless sender.casecmp?(previous.sender)
+
+    created_at - previous.created_at < GROUP_WINDOW
+  end
+
   def file_kind
     return unless file.attached?
 
@@ -56,13 +65,22 @@ class Message < ApplicationRecord
   private
 
   def broadcast_message
+    locals = { previous: previous_in_stream }
+
     if channel
-      broadcast_append_to channel, target: "messages"
+      broadcast_append_to channel, target: "messages", locals: locals
     elsif target.present?
-      broadcast_append_to [ server, :dm, target.downcase ], target: "pm_messages"
+      broadcast_append_to [ server, :dm, target.downcase ], target: "pm_messages", locals: locals
     else
-      broadcast_append_to [ server, :server ], target: "server_messages"
+      broadcast_append_to [ server, :server ], target: "server_messages", locals: locals
     end
+  end
+
+  def previous_in_stream
+    Message.where(server_id: server_id, channel_id: channel_id, target: target)
+           .where("id < ?", id)
+           .order(id: :desc)
+           .first
   end
 
   def broadcast_sidebar_update

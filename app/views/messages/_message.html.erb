@@ -1,10 +1,29 @@
-<div class="message-item -<%= message.message_type %> <%= '-mine' if message.from_me?(current_nickname) %> <%= '-highlight' if message.highlight?(current_nickname) %>"
+<% previous = local_assigns[:previous] %>
+<% continued = message.continues?(previous) %>
+<% event = !%w[privmsg action notice].include?(message.message_type) %>
+<div class="message-item -<%= message.message_type %> <%= '-continued' if continued %> <%= '-mine' if message.from_me?(current_nickname) %> <%= '-highlight' if message.highlight?(current_nickname) %>"
      id="<%= dom_id(message) %>">
-  <span class="timestamp"><%= message.created_at.strftime("%H:%M") %></span>
-  <span class="sender"><%= link_to message.sender, server_conversations_path(message.server, target_nick: message.sender), data: { turbo_method: :post } %></span>
-  <% if message.file.attached? %>
-    <span class="content"><%= render "messages/attachment", message: message %></span>
-  <% else %>
+  <% if event %>
+    <time class="timestamp" datetime="<%= message.created_at.iso8601 %>"><%= message.created_at.strftime("%H:%M") %></time>
     <span class="content"><%= format_message(message) %></span>
+  <% else %>
+    <% if continued %>
+      <time class="timestamp -gutter" datetime="<%= message.created_at.iso8601 %>"><%= message.created_at.strftime("%H:%M") %></time>
+    <% else %>
+      <span class="avatar" style="--avatar-hue: <%= avatar_hue(message.sender) %>" aria-hidden="true"><%= message.sender.to_s.delete_prefix("@").first.to_s.upcase %></span>
+    <% end %>
+    <div class="body">
+      <% unless continued %>
+        <div class="meta">
+          <span class="sender"><%= link_to message.sender, server_conversations_path(message.server, target_nick: message.sender), data: { turbo_method: :post } %></span>
+          <time class="timestamp" datetime="<%= message.created_at.iso8601 %>"><%= message.created_at.strftime("%H:%M") %></time>
+        </div>
+      <% end %>
+      <% if message.file.attached? %>
+        <div class="content"><%= render "messages/attachment", message: message %></div>
+      <% else %>
+        <div class="content"><%= format_message(message) %></div>
+      <% end %>
+    </div>
   <% end %>
 </div>
