@@ -1,0 +1,66 @@
+.server-form {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  overflow-y: auto;
+
+  & > .title {
+    margin: 0 0 var(--space-lg);
+    font-size: var(--font-xl);
+  }
+
+  & > .form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  & > .form div:has(> input:is([type="text"], [type="number"], [type="password"]), > select) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  & > .form div:has(> input[type="checkbox"]) {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  & > .form [data-controller] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  & label {
+    font-size: var(--font-sm);
+    font-weight: 600;
+  }
+
+  & input:is([type="text"], [type="number"], [type="password"]),
+  & select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font: inherit;
+  }
+
+  & [type="submit"] {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+}

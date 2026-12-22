@@ -10,6 +10,6 @@ export default class extends Controller {
   toggle() {
     const checkbox = this.element.querySelector("input[type='checkbox'][name*='ssl]']")
     const showVerify = checkbox?.checked
-    this.verifyFieldTarget.style.display = showVerify ? "block" : "none"
+    this.verifyFieldTarget.style.display = showVerify ? "" : "none"
   }
 }
