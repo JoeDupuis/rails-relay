@@ -289,4 +289,18 @@ class MessageTest < ActiveSupport::TestCase
     assert_not Message.new(sender: "alice", message_type: "action", created_at: first.created_at + 1.minute).continues?(first)
     assert_not Message.new(sender: "alice", message_type: "privmsg").continues?(nil)
   end
+
+  test "reads a bouncer playback timestamp out of the content" do
+    message = Message.new(sender: "alice", message_type: "privmsg", content: "[21:02:59] hello there")
+
+    assert_equal "21:02", message.playback_time
+    assert_equal "hello there", message.display_content
+  end
+
+  test "leaves content without a playback timestamp alone" do
+    message = Message.new(sender: "alice", message_type: "privmsg", content: "[note] hello")
+
+    assert_nil message.playback_time
+    assert_equal "[note] hello", message.display_content
+  end
 end

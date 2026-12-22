@@ -12,6 +12,7 @@ class Message < ApplicationRecord
 
   MAX_FILE_SIZE = 100.megabytes
   GROUP_WINDOW = 5.minutes
+  PLAYBACK_STAMP = /\A\[(\d{1,2}:\d{2})(?::\d{2})?\]\s+/
 
   def self.create_outgoing!(server:, parts:, target:, message_type:)
     parts.map do |part|
@@ -36,6 +37,14 @@ class Message < ApplicationRecord
     return false if from_me?(current_nickname)
     return false unless %w[privmsg action].include?(message_type)
     content.present? && content.match?(/\b#{Regexp.escape(current_nickname)}\b/i)
+  end
+
+  def playback_time
+    content.to_s[PLAYBACK_STAMP, 1]
+  end
+
+  def display_content
+    content.to_s.sub(PLAYBACK_STAMP, "")
   end
 
   def continues?(previous)

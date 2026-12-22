@@ -3,12 +3,12 @@
   align-items: center;
   gap: var(--space-md);
   padding: 0 var(--space-md);
-  background: var(--color-surface);
+  background: var(--color-gray-100);
   border-bottom: 1px solid var(--color-border);
   height: var(--header-height);
 
   & > .logo {
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
     color: var(--color-text);
     text-decoration: none;
@@ -24,11 +24,15 @@
 
   & > .hamburger {
     display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
     background: none;
     border: none;
-    font-size: var(--font-lg);
+    border-radius: 8px;
+    color: var(--color-text);
     cursor: pointer;
-    padding: var(--space-sm);
   }
 
   & > .notifications {
@@ -38,12 +42,20 @@
   & > .notifications > .bell {
     background: none;
     border: none;
-    font-size: var(--font-lg);
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: var(--color-gray-700);
     cursor: pointer;
-    padding: var(--space-sm);
     position: relative;
     text-decoration: none;
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  & > .notifications > .bell:hover {
+    background: var(--color-gray-200);
   }
 
   & > .notifications > .bell > .badge {
@@ -74,9 +86,9 @@
 
   & > .usermenu > .signout {
     background: none;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-gray-400);
+    border-radius: 8px;
+    padding: 4px 10px;
     color: var(--color-text);
     cursor: pointer;
     font-size: var(--font-sm);
@@ -94,12 +106,12 @@
   }
 
   & > .usermenu > .signout:hover {
-    background: var(--color-surface-raised);
+    background: var(--color-gray-200);
   }
 
   @media (max-width: 1023px) {
     & > .hamburger {
-      display: block;
+      display: flex;
     }
   }
 
