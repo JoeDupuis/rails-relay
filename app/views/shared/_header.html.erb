@@ -11,6 +11,6 @@
 </div>
 <div class="usermenu">
   <%= link_to "MCP tokens", api_tokens_path, class: "tokens", data: { qa: "api-tokens-link" } %>
-  <span data-qa="user-email"><%= Current.user.email_address %></span>
+  <span class="email" data-qa="user-email"><%= Current.user.email_address %></span>
   <%= button_to "Sign out", session_path, method: :delete, class: "signout", data: { qa: "signout" } %>
 </div>

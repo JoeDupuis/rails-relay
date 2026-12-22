@@ -84,4 +84,19 @@ class MobileLayoutTest < ApplicationSystemTestCase
     userlist_left = page.evaluate_script("document.querySelector('.userlist').getBoundingClientRect().left")
     assert userlist_left >= viewport_width, "Userlist should be positioned off-screen on mobile"
   end
+
+  test "channel page does not scroll sideways on a phone" do
+    server = create_server_with_channel
+    channel = server.channels.first
+    page.driver.browser.resize(width: 360, height: 800)
+    sign_in_as(@user)
+    visit channel_path(channel)
+
+    assert_selector ".channel-view"
+
+    scroll_width = page.evaluate_script("document.documentElement.scrollWidth")
+    viewport_width = page.evaluate_script("document.documentElement.clientWidth")
+
+    assert_operator scroll_width, :<=, viewport_width, "Page should not be wider than the viewport (got #{scroll_width}px of #{viewport_width}px)"
+  end
 end
