@@ -291,9 +291,9 @@ class MessageTest < ActiveSupport::TestCase
   end
 
   test "reads a bouncer playback timestamp out of the content" do
-    message = Message.new(sender: "alice", message_type: "privmsg", content: "[21:02:59] hello there")
+    message = Message.new(sender: "alice", message_type: "privmsg", content: "[21:02:59] hello there", created_at: Time.utc(2026, 12, 22, 22, 0))
 
-    assert_equal "21:02", message.playback_time
+    assert_equal Time.utc(2026, 12, 22, 21, 2, 59), message.playback_time
     assert_equal "hello there", message.display_content
   end
 
@@ -333,5 +333,17 @@ class MessageTest < ActiveSupport::TestCase
 
     assert_equal 1, channel.unread_mentions_count
     assert_equal 2, channel.unread_count
+  end
+
+  test "bouncer stamps are UTC and shown in the user's time zone" do
+    @user.update!(time_zone: "America/Vancouver")
+    server = @user.servers.create!(address: "irc.example.com", nickname: "testnick")
+    channel = Channel.create!(server: server, name: "#ruby")
+    replayed = Message.create!(server: server, channel: channel, sender: "alice", message_type: "privmsg", content: "[15:04:00] hi", created_at: Time.utc(2026, 12, 22, 21, 30))
+    overnight = Message.create!(server: server, channel: channel, sender: "alice", message_type: "privmsg", content: "[23:50:00] late", created_at: Time.utc(2026, 12, 23, 0, 5))
+
+    assert_equal Time.utc(2026, 12, 22, 15, 4), replayed.local_time
+    assert_equal "America/Vancouver", replayed.local_time.time_zone.name
+    assert_equal Time.utc(2026, 12, 22, 23, 50), overnight.local_time
   end
 end

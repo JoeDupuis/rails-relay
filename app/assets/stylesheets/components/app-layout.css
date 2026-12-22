@@ -80,6 +80,18 @@
       transform: translateX(0);
     }
 
+    &:has(.channel-view) {
+      grid-template-rows: minmax(0, 1fr);
+
+      & > .header {
+        display: none;
+      }
+
+      & > .main {
+        grid-row: 1;
+      }
+    }
+
     & > .userlist {
       top: var(--header-height);
       width: 240px;

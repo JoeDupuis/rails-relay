@@ -14,7 +14,7 @@ class Message < ApplicationRecord
   GROUP_WINDOW = 5.minutes
   CHAT_TYPES = %w[privmsg action notice].freeze
   MEMBERSHIP_TYPES = %w[join part quit].freeze
-  PLAYBACK_STAMP = /\A\[(\d{1,2}:\d{2})(?::\d{2})?\]\s+/
+  PLAYBACK_STAMP = /\A\[(\d{1,2}):(\d{2})(?::(\d{2}))?\]\s+/
 
   def self.create_outgoing!(server:, parts:, target:, message_type:)
     parts.map do |part|
@@ -42,7 +42,13 @@ class Message < ApplicationRecord
   end
 
   def playback_time
-    content.to_s[PLAYBACK_STAMP, 1]
+    hour, minute, second = content.to_s.match(PLAYBACK_STAMP)&.captures&.map(&:to_i)
+    return unless hour && hour < 24 && minute < 60
+
+    received = (created_at || Time.current).utc
+    stamp = received.change(hour: hour, min: minute, sec: second.to_i)
+    stamp -= 1.day if stamp > received + 1.minute
+    stamp.in_time_zone(zone)
   end
 
   def display_content
@@ -50,7 +56,7 @@ class Message < ApplicationRecord
   end
 
   def local_time
-    created_at.in_time_zone(server&.user&.zone || Time.zone)
+    playback_time || created_at.in_time_zone(zone)
   end
 
   def starts_new_day?(previous)
@@ -91,6 +97,10 @@ class Message < ApplicationRecord
   end
 
   private
+
+  def zone
+    server&.user&.zone || Time.zone
+  end
 
   def broadcast_message
     locals = { previous: previous_in_stream }
