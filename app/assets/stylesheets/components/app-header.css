@@ -84,7 +84,8 @@
     color: var(--color-text-muted);
   }
 
-  & > .usermenu > .signout {
+  & > .usermenu .signout {
+    white-space: nowrap;
     background: none;
     border: 1px solid var(--color-gray-400);
     border-radius: 8px;
@@ -101,11 +102,12 @@
   }
 
   & > .usermenu > .tokens {
+    white-space: nowrap;
     color: var(--color-text-muted);
     text-decoration: none;
   }
 
-  & > .usermenu > .signout:hover {
+  & > .usermenu .signout:hover {
     background: var(--color-gray-200);
   }
 
