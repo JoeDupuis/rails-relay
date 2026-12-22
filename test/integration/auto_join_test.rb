@@ -36,13 +36,14 @@ class AutoJoinTest < ActionDispatch::IntegrationTest
     assert_not_requested random_join
   end
 
-  test "server page shows auto-join badge for auto-join channels" do
+  test "server page checks the labelled auto-join box for auto-join channels" do
     Channel.create!(server: @server, name: "#autojoin", auto_join: true, joined: true)
     Channel.create!(server: @server, name: "#manual", auto_join: false, joined: true)
 
     get server_path(@server)
     assert_response :ok
-    assert_select ".auto-join-badge", text: "auto", count: 1
+    assert_select "label.auto-join", text: /Auto-join/, count: 2
+    assert_select "label.auto-join input[type=checkbox][checked]", count: 1
   end
 
   test "server page shows auto-join toggle checkbox for channels" do
