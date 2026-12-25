@@ -40,7 +40,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "SERVER_URL", "\"http://rrc.dupuis.io/\"")
+            buildConfigField("String", "SERVER_URL", "\"https://rrc.dupuis.io/\"")
         }
     }
     compileOptions {
