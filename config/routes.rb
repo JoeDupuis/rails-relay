@@ -40,6 +40,8 @@ Rails.application.routes.draw do
     end
   end
 
+  post "rails/active_storage/direct_uploads", to: ->(_env) { [ 404, {}, [] ] }
+
   get "up" => "rails/health#show", as: :rails_health_check
   get "configurations/android_v1" => "configurations#android_v1"
 
