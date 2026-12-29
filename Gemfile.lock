@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/hotwired/turbo-rails.git
-  revision: 87d07dc957486f25e0ac889b083f47fc7ee9692c
+  revision: 4339b6ebf1b4f351705169df243fd209bc508d66
   specs:
     turbo-rails (2.0.23)
       actionpack (>= 7.1.0)
@@ -127,7 +127,7 @@ GEM
       reline (>= 0.3.8)
     diff-lcs (2.1.0)
     dotenv (3.2.0)
-    drb (2.3.1)
+    drb (2.3.2)
     ed25519 (1.4.0)
     erb (6.1.0)
     erubi (1.13.1)
@@ -197,7 +197,7 @@ GEM
       net-smtp
     marcel (1.2.1)
     matrix (0.4.3)
-    mcp (1.14.0)
+    mcp (1.15.0)
       json_schemer (>= 2.4)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
@@ -222,29 +222,29 @@ GEM
     net-ssh (8.3.1)
       logger
       openssl (>= 3.2.0)
-    nio4r (2.7.5)
-    nokogiri (1.19.8)
+    nio4r (2.8.1)
+    nokogiri (1.20.0)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
-    nokogiri (1.19.8-aarch64-linux-gnu)
+    nokogiri (1.20.0-aarch64-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.8-aarch64-linux-musl)
+    nokogiri (1.20.0-aarch64-linux-musl)
       racc (~> 1.4)
-    nokogiri (1.19.8-arm-linux-gnu)
+    nokogiri (1.20.0-arm-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.8-arm-linux-musl)
+    nokogiri (1.20.0-arm-linux-musl)
       racc (~> 1.4)
-    nokogiri (1.19.8-arm64-darwin)
+    nokogiri (1.20.0-arm64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.8-x86_64-darwin)
+    nokogiri (1.20.0-x86_64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.8-x86_64-linux-gnu)
+    nokogiri (1.20.0-x86_64-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.8-x86_64-linux-musl)
+    nokogiri (1.20.0-x86_64-linux-musl)
       racc (~> 1.4)
     openssl (4.1.0)
     ostruct (0.6.3)
-    parallel (2.3.0)
+    parallel (2.3.1)
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
@@ -309,7 +309,7 @@ GEM
       zeitwerk (~> 2.6)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.3.0)
+    rbs (4.4.1)
       logger
       prism (>= 1.6.0)
       tsort
@@ -318,7 +318,7 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    regexp_parser (2.13.4)
+    regexp_parser (2.14.0)
     reline (0.8.0)
       io-console (~> 0.9)
     rexml (3.5.3)
@@ -371,16 +371,16 @@ GEM
       fugit (~> 1.11)
       railties (>= 7.1)
       thor (>= 1.3.1)
-    sqlite3 (2.10.2)
+    sqlite3 (2.12.0)
       mini_portile2 (~> 2.8.0)
-    sqlite3 (2.10.2-aarch64-linux-gnu)
-    sqlite3 (2.10.2-aarch64-linux-musl)
-    sqlite3 (2.10.2-arm-linux-gnu)
-    sqlite3 (2.10.2-arm-linux-musl)
-    sqlite3 (2.10.2-arm64-darwin)
-    sqlite3 (2.10.2-x86_64-darwin)
-    sqlite3 (2.10.2-x86_64-linux-gnu)
-    sqlite3 (2.10.2-x86_64-linux-musl)
+    sqlite3 (2.12.0-aarch64-linux-gnu)
+    sqlite3 (2.12.0-aarch64-linux-musl)
+    sqlite3 (2.12.0-arm-linux-gnu)
+    sqlite3 (2.12.0-arm-linux-musl)
+    sqlite3 (2.12.0-arm64-darwin)
+    sqlite3 (2.12.0-x86_64-darwin)
+    sqlite3 (2.12.0-x86_64-linux-gnu)
+    sqlite3 (2.12.0-x86_64-linux-musl)
     sshkit (1.25.1)
       base64
       logger
@@ -421,7 +421,7 @@ GEM
     xpath (3.2.0)
       nokogiri (~> 1.8)
     yaic (0.3.0)
-    zeitwerk (2.8.3)
+    zeitwerk (2.8.4)
 
 PLATFORMS
   aarch64-linux
@@ -465,4 +465,4 @@ DEPENDENCIES
   yaic (~> 0.3)
 
 BUNDLED WITH
-  4.1.1
+  4.1.4
